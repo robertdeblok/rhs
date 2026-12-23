@@ -283,6 +283,9 @@ export class RhsButton extends LitElement {
   }
 
   private get isEffectivelyDisabled(): boolean {
+    if (this.href) {
+      return this.disabled;
+    }
     return this.disabled || this.formDisabled || Boolean(this.closest('fieldset[disabled]'));
   }
 

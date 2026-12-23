@@ -131,6 +131,14 @@ describe('rhs-button', () => {
     btn.formDisabledCallback(true);
     await btn.updateComplete;
     expect(btn.shadowRoot?.querySelector('button')?.disabled).toBe(true);
+
+    // Native link (met href) blijft wel actief binnen <fieldset disabled>
+    form.innerHTML = '<fieldset disabled><rhs-button href="/help">Help</rhs-button></fieldset>';
+    const linkBtn = form.querySelector('rhs-button') as RhsButton;
+    await linkBtn.updateComplete;
+    const anchor = linkBtn.shadowRoot?.querySelector('a');
+    expect(anchor?.getAttribute('href')).toBe('/help');
+    expect(anchor?.hasAttribute('aria-disabled')).toBe(false);
   });
 
   it('valt terug op standaardwaarde en waarschuwt bij ongeldige attributen', async () => {
