@@ -82,11 +82,11 @@ test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
   test('rhs-table werkt op 320px zonder pagina-overflow; alleen tabel scrolt horizontaal', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto('/iframe.html?id=inhoud-tabel-rhs-table--brede-tabel-scroll&viewMode=story');
-    await page.waitForSelector('rhs-table .rhs-table__scroll');
+    await page.waitForSelector('rhs-table table');
 
     const metrics = await page.evaluate(() => {
       const docOverflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
-      const scrollEl = document.querySelector('.rhs-table__scroll') as HTMLElement;
+      const scrollEl = document.querySelector('rhs-table') as HTMLElement;
       const tableOverflow = scrollEl.scrollWidth - scrollEl.clientWidth;
       return { docOverflow, tableOverflow };
     });

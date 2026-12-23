@@ -20,18 +20,14 @@ export class RhsTable extends LitElement {
     rhs-table {
       display: block;
       width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--rhs-radius-none);
       font-family: var(--rhs-font-family-sans);
       color: var(--rhs-color-text);
     }
 
-    rhs-table .rhs-table__scroll {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border-radius: var(--rhs-radius-none);
-    }
-
-    rhs-table .rhs-table__scroll:focus-visible {
+    rhs-table:focus-visible {
       outline: var(--rhs-border-width-focus) solid var(--rhs-color-focus);
       outline-offset: var(--rhs-border-focus-offset);
     }
@@ -93,6 +89,8 @@ export class RhsTable extends LitElement {
 
     rhs-table .rhs-table__hint {
       display: none;
+      position: sticky;
+      left: 0;
       margin: var(--rhs-space-xs) 0 0;
       font-size: var(--rhs-font-size-sm);
       line-height: var(--rhs-font-line-height-sm);
@@ -210,20 +208,6 @@ export class RhsTable extends LitElement {
     return result;
   }
 
-  private ensureScrollContainer(): HTMLDivElement {
-    let container = Array.from(this.children).find(
-      (el): el is HTMLDivElement => el.tagName === 'DIV' && el.classList.contains('rhs-table__scroll')
-    );
-    if (!container) {
-      container = document.createElement('div');
-      container.className = 'rhs-table__scroll';
-      container.tabIndex = 0;
-      container.setAttribute('role', 'region');
-      this.appendChild(container);
-    }
-    return container;
-  }
-
   private ensureScrollHint(): HTMLParagraphElement {
     let hint = Array.from(this.children).find(
       (el): el is HTMLParagraphElement => el.tagName === 'P' && el.classList.contains('rhs-table__hint')
@@ -291,7 +275,7 @@ export class RhsTable extends LitElement {
     return table;
   }
 
-  private applyTableEnhancements(table: HTMLTableElement, container: HTMLDivElement): void {
+  private applyTableEnhancements(table: HTMLTableElement): void {
     // Caption aanvullen bij native tabel als die nog ontbreekt en caption-attribuut is gezet
     const captionText = (this.caption ?? '').trim();
     let captionEl = table.querySelector('caption');
@@ -305,7 +289,9 @@ export class RhsTable extends LitElement {
     }
 
     const regionLabel = captionEl?.textContent?.trim() || captionText || 'Gegevenstabel';
-    container.setAttribute('aria-label', regionLabel);
+    this.setAttribute('role', 'region');
+    this.tabIndex = 0;
+    this.setAttribute('aria-label', regionLabel);
 
     // Numerieke kolommen (1-gebaseerd)
     const numericCols = this.parseNumericColumns();
@@ -332,41 +318,43 @@ export class RhsTable extends LitElement {
     }
   }
 
-  private updateOverflowHint(container: HTMLDivElement, hint: HTMLParagraphElement): void {
-    const hasOverflow = container.scrollWidth > container.clientWidth + 1;
+  private updateOverflowHint(hint: HTMLParagraphElement): void {
+    const hasOverflow = this.scrollWidth > this.clientWidth + 1;
     hint.dataset.overflow = hasOverflow ? 'true' : 'false';
   }
 
   private syncTableDom(): void {
     this.detectNativeTable();
-    const container = this.ensureScrollContainer();
     const hint = this.ensureScrollHint();
 
     let table: HTMLTableElement | null = null;
 
     if (this.hasNativeTable) {
+      // Verplaats de native <table> nooit (zodat React/frameworks hun eigen child-node kunnen verwijderen)
       table = this.querySelector<HTMLTableElement>('table:not([data-rhs-generated])');
-      if (table && table.parentElement !== container) {
-        container.appendChild(table);
-      }
-      // Verwijder eventueel eerder gegenereerde tabel
-      container.querySelectorAll('table[data-rhs-generated]').forEach((el) => el.remove());
+      this.querySelectorAll('table[data-rhs-generated]').forEach((el) => el.remove());
     } else {
-      table = this.buildGeneratedTable();
-      container.replaceChildren(table);
+      const generated = this.buildGeneratedTable();
+      const existingGenerated = this.querySelector('table[data-rhs-generated]');
+      if (existingGenerated) {
+        existingGenerated.replaceWith(generated);
+      } else {
+        this.insertBefore(generated, hint);
+      }
+      table = generated;
     }
 
     if (table) {
-      this.applyTableEnhancements(table, container);
+      this.applyTableEnhancements(table);
     }
 
-    this.updateOverflowHint(container, hint);
+    this.updateOverflowHint(hint);
 
     if (typeof ResizeObserver !== 'undefined' && !this.resizeObserver) {
       this.resizeObserver = new ResizeObserver(() => {
-        this.updateOverflowHint(container, hint);
+        this.updateOverflowHint(hint);
       });
-      this.resizeObserver.observe(container);
+      this.resizeObserver.observe(this);
     }
   }
 }

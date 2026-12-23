@@ -68,13 +68,17 @@ describe('rhs-table', () => {
     expect(numericCells).toHaveLength(4);
   });
 
-  it('plaatst tabel in een toetsenbord-toegankelijke scrollcontainer met aria-label', async () => {
-    const el = await mountTable('<rhs-table rows="2" columns="2" caption="Tarieven 2027"></rhs-table>');
-    const scroll = el.querySelector('.rhs-table__scroll');
-    expect(scroll).not.toBeNull();
-    expect(scroll?.getAttribute('role')).toBe('region');
-    expect(scroll?.getAttribute('tabindex')).toBe('0');
-    expect(scroll?.getAttribute('aria-label')).toBe('Tarieven 2027');
+  it('stelt toetsenbord-toegankelijke scrollregio in zonder native tabel te verplaatsen', async () => {
+    const el = await mountTable(
+      '<rhs-table><table><caption>Tarieven 2027</caption><tbody><tr><td>A</td></tr></tbody></table></rhs-table>'
+    );
+    const table = el.querySelector('table');
+    expect(table?.parentElement).toBe(el);
+    expect(el.getAttribute('role')).toBe('region');
+    expect(el.getAttribute('tabindex')).toBe('0');
+    expect(el.getAttribute('aria-label')).toBe('Tarieven 2027');
+    // Simuleer React unmount van de child-tabel zonder fout
+    expect(() => el.removeChild(table!)).not.toThrow();
   });
 
   it('waarschuwt in ontwikkeling bij ontbrekende caption of ongeldige getallen', async () => {
