@@ -342,8 +342,9 @@ export class RhsButton extends LitElement {
     const size = this.resolvedSize;
     const iconPosition = this.resolvedIconPosition;
     const iconSvg = this.resolvedIcon;
+    const isEffectiveIconOnly = this.iconOnly && iconSvg !== nothing;
 
-    if (this.iconOnly && !this.icon) {
+    if (this.iconOnly && iconSvg === nothing) {
       warnDev('rhs-button', 'Attribuut "icon-only" is gezet zonder geldig "icon"-attribuut.');
     }
 
@@ -351,14 +352,14 @@ export class RhsButton extends LitElement {
       'rhs-button',
       `rhs-button--${variant}`,
       `rhs-button--${size}`,
-      this.iconOnly ? 'rhs-button--icon-only' : '',
+      isEffectiveIconOnly ? 'rhs-button--icon-only' : '',
     ]
       .filter(Boolean)
       .join(' ');
 
     const content = html`
       ${iconPosition === 'start' ? iconSvg : nothing}
-      <span class=${this.iconOnly ? 'rhs-button__label--sr-only' : 'rhs-button__label'}>
+      <span class=${isEffectiveIconOnly ? 'rhs-button__label--sr-only' : 'rhs-button__label'}>
         <slot></slot>
       </span>
       ${iconPosition === 'end' ? iconSvg : nothing}

@@ -69,6 +69,16 @@ describe('rhs-button', () => {
     const elOnly = await mountButton('<rhs-button icon="search" icon-only>Zoeken</rhs-button>');
     const label = elOnly.shadowRoot?.querySelector('.rhs-button__label--sr-only');
     expect(label).not.toBeNull();
+
+    // Zonder geldig icoon blijft het label zichtbaar bij icon-only
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const elNoIcon = await mountButton('<rhs-button icon-only>Zoeken</rhs-button>');
+    expect(elNoIcon.shadowRoot?.querySelector('.rhs-button__label--sr-only')).toBeNull();
+    expect(elNoIcon.shadowRoot?.querySelector('.rhs-button__label')).not.toBeNull();
+    const elBadIcon = await mountButton('<rhs-button icon="onbekend" icon-only>Zoeken</rhs-button>');
+    expect(elBadIcon.shadowRoot?.querySelector('.rhs-button__label--sr-only')).toBeNull();
+    expect(elBadIcon.shadowRoot?.querySelector('.rhs-button__label')).not.toBeNull();
+    warnSpy.mockRestore();
   });
 
   it('vuurt rhs-click af bij activeren en niet wanneer disabled', async () => {
