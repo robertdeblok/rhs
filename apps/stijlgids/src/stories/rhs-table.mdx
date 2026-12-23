@@ -1,0 +1,112 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as TableStories from './rhs-table.stories';
+
+<Meta of={TableStories} />
+
+# Tabel (`<rhs-table>`)
+
+Met `<rhs-table>` presenteer je gestructureerde gegevens op basis van een echte native HTML `<table>`, met automatische horizontale scroll op smalle schermen en uitlijning van cijferkolommen.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld (Minimumloon 2027)
+
+<Canvas of={TableStories.Minimumloon2027} />
+<Controls of={TableStories.Minimumloon2027} />
+
+## Prototype-generator (`rows`, `columns`, `caption`)
+
+Voor snelle prototypes zonder eigen `<table>` genereert `<rhs-table>` een geldige native tabel:
+
+<Canvas of={TableStories.PrototypeGenerator} />
+<Controls of={TableStories.PrototypeGenerator} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML (native tabel)
+
+<Source
+  language="html"
+  code={`<rhs-table row-headers numeric-columns="2">
+  <table>
+    <caption>Minimumloon per uur naar leeftijd</caption>
+    <thead>
+      <tr>
+        <th scope="col">Leeftijd</th>
+        <th scope="col">Per uur</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">21 jaar en ouder</th><td>€ 15,29</td></tr>
+      <tr><th scope="row">20 jaar</th><td>€ 13,38</td></tr>
+    </tbody>
+  </table>
+</rhs-table>`}
+/>
+
+### HTML (snelle prototype-tabel)
+
+<Source
+  language="html"
+  code={`<rhs-table rows="2" columns="2" caption="Voorbeeldtabel"></rhs-table>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsTable } from '@rhs/react';
+
+export function MinimumloonTabel() {
+  return (
+    <RhsTable rowHeaders numericColumns="2">
+      <table>
+        <caption>Minimumloon per uur naar leeftijd</caption>
+        <thead>
+          <tr>
+            <th scope="col">Leeftijd</th>
+            <th scope="col">Per uur</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">21 jaar en ouder</th><td>€ 15,29</td></tr>
+          <tr><th scope="row">20 jaar</th><td>€ 13,38</td></tr>
+        </tbody>
+      </table>
+    </RhsTable>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={TableStories} />
+
+## Varianten
+
+### Brede tabel (horizontaal scrollen op smalle schermen)
+
+Alleen de tabelcontainer scrolt horizontaal; de rest van de pagina blijft binnen de viewport. Bij horizontale overflow verschijnt automatisch een Nederlandse scrollhint.
+
+<Canvas of={TableStories.BredeTabelScroll} />
+
+### Zonder kolomkoppen (`no-column-headers`)
+
+<Canvas of={TableStories.ZonderKolomkoppen} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** voor gestructureerde gegevens waarbij gebruikers waarden over rijen en kolommen vergelijken (zoals bedragen, tarieven, data).
+- **Niet gebruiken:** voor paginalay-out of eenvoudige lijstjes zonder kolomvergelijking — gebruik daarvoor een gewone lijst (`<ul>`/`<ol>`) of `<rhs-card-grid>`.
+
+## Toegankelijkheid
+
+- **Native HTML:** de binnenste `<table>` blijft als echte HTML-tabel in de Light DOM staan en blijft volledig leesbaar als JavaScript niet laadt.
+- **Koppen en bijschrift:** gebruik `<caption>`, `<th scope="col">` en `<th scope="row">`. Bij gegenereerde tabellen is `caption` verplicht (waarschuwing in ontwikkeling als die ontbreekt).
+- **Scrollen met toetsenbord:** de scrollcontainer heeft `tabindex="0"`, `role="region"` en een `aria-label` uit de tabeltitel, zodat toetsenbordgebruikers horizontaal kunnen scrollen met de pijltjestoetsen.
+- **Cijferkolommen:** `numeric-columns="2,3"` lijnt getallen rechts uit met `tabular-nums` voor snelle vergelijkbaarheid.
+
+## Herkomst
+
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).
+- **Onderzochte pakketten:** `@utrecht/table-css` (via `@rijkshuisstijl-community/components-css@19.0.0`, `EUPL-1.2`, alleen CSS) en `@utrecht/web-component-library-stencil@5.0.0` (`EUPL-1.2`, Stencil met 8 losse sub-tags).

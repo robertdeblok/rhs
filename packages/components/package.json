@@ -1,0 +1,39 @@
+{
+  "name": "@rhs/components",
+  "version": "0.1.0",
+  "type": "module",
+  "customElements": "dist/custom-elements.json",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./custom-elements.json": "./dist/custom-elements.json",
+    "./rhs-button": {
+      "types": "./dist/components/rhs-button/rhs-button.d.ts",
+      "import": "./dist/components/rhs-button/rhs-button.js"
+    },
+    "./rhs-table": {
+      "types": "./dist/components/rhs-table/rhs-table.d.ts",
+      "import": "./dist/components/rhs-table/rhs-table.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && pnpm run cem",
+    "cem": "cem analyze --litelement --globs \"src/components/**/*.ts\" --exclude \"**/*.test.ts\" --outdir dist",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@rhs/tokens": "workspace:*",
+    "lit": "^3.3.0"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.10.6",
+    "happy-dom": "^17.4.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}

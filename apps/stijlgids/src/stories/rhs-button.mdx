@@ -1,0 +1,77 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as ButtonStories from './rhs-button.stories';
+
+<Meta of={ButtonStories} />
+
+# Knop (`<rhs-button>`)
+
+Met `<rhs-button>` voer je een directe actie uit (via een native `<button>`) of navigeer je opvallend naar een vervolgstap (via een native `<a>` zodra `href` is ingevuld).
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={ButtonStories.Standaard} />
+<Controls of={ButtonStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-button variant="cta" size="medium" icon="arrow-right" icon-position="end">
+  Aanvraag starten
+</rhs-button>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsButton } from '@rhs/react';
+
+export function StartKnop() {
+  return (
+    <RhsButton
+      variant="cta"
+      size="medium"
+      icon="arrow-right"
+      iconPosition="end"
+      onRhsClick={() => console.log('Actie gestart')}
+    >
+      Aanvraag starten
+    </RhsButton>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={ButtonStories} />
+
+## Varianten en toestanden
+
+Alle zes varianten plus de uitgeschakelde toestand (`disabled`). Hover en zichtbare focusrand (`:focus-visible`, geel `#ffb612` met donkere ring) zijn direct met muis en toetsenbord (`Tab`) te testen.
+
+<Canvas of={ButtonStories.AlleVarianten} />
+<Canvas of={ButtonStories.AlleMaten} />
+<Canvas of={ButtonStories.MetIcoonEnIconOnly} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** voor formulieracties (`submit`, `reset`), interactieve bediening (`button`) of een duidelijke call-to-action naar de start van een taak (`variant="cta"`).
+- **Niet gebruiken:** voor gewone tekstlinks in een alinea of lijst — gebruik daarvoor `<rhs-link>` (of een native `<a>`). Gebruik niet meer dan één `variant="cta"` per schermonderdeel.
+
+## Toegankelijkheid
+
+- **Native HTML:** rendert een echt `<button>`-element (of `<a href>` wanneer `href` is opgegeven).
+- **Toetsenbord:** bedienbaar met `Tab`, `Enter` en `Spatie` (voor `<button>`).
+- **Focus:** zichtbare focusrand via `--rhs-color-focus` en `--rhs-color-focus-outline`.
+- **Alleen icoon (`icon-only`):** de tekst tussen de tags blijft als schermlezerlabel (`.rhs-button__label--sr-only`) aanwezig zodat de knop altijd een toegankelijke naam heeft.
+- **Uitgeschakeld (`disabled`):** voorkomt klikken en blokkeert `rhs-click`; bij `href` wordt `aria-disabled="true"` en `tabindex="-1"` gezet.
+
+## Herkomst
+
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).
+- **Onderzochte pakketten:** `@rijkshuisstijl-community/button-css@2.0.0` (`EUPL-1.2`, alleen CSS) en `@utrecht/web-component-library-stencil@5.0.0` (`EUPL-1.2`, Stencil).

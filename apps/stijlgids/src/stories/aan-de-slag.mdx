@@ -1,0 +1,51 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Aan de slag/Introductie" />
+
+# Componentenbibliotheek Rijksoverheid.nl (RHS)
+
+> **Let op — geen officiële Rijksoverheid-website:** deze stijlgids is een technische componentenbibliotheek en documentatieomgeving voor ontwikkelaars en ontwerpers. Deze site bevat geen officiële overheidsinformatie en wordt uitgesloten van zoekmachines (`noindex, nofollow`).
+
+Met deze bibliotheek roep je bouwstenen van Rijksoverheid.nl direct aan als herbruikbare HTML-tags (Web Components) of React-componenten, opgebouwd uit één set design tokens (`@rhs/tokens`).
+
+## Fase 0 — Fundament
+
+In Fase 0 zijn het fundament en twee proefcomponenten opgeleverd:
+
+- **Basis:** `<rhs-button>` (Knop)
+- **Inhoud:** `<rhs-table>` (Tabel)
+
+## Installatie en gebruik
+
+### HTML (elk framework of CMS)
+
+```html
+<link rel="stylesheet" href="@rhs/tokens/tokens.css" />
+<script type="module">
+  import '@rhs/components';
+</script>
+
+<rhs-button variant="cta" size="medium">Aanvraag starten</rhs-button>
+```
+
+### React
+
+```tsx
+import '@rhs/tokens/tokens.css';
+import { RhsButton } from '@rhs/react';
+
+export function Voorbeeld() {
+  return (
+    <RhsButton variant="cta" size="medium" onRhsClick={() => console.log('Geklikt')}>
+      Aanvraag starten
+    </RhsButton>
+  );
+}
+```
+
+## Principes
+
+- **Native HTML als basis:** `<rhs-button>` gebruikt een echte `<button>` of `<a>`; `<rhs-table>` gebruikt een echte `<table>` die ook zonder JavaScript leesbaar blijft.
+- **Alleen design tokens:** geen losse kleurcodes of pixelmaten in componenten.
+- **Ongeldige attributen:** vallen terug op de standaardwaarde met een waarschuwing tijdens ontwikkeling.
+- **Toegankelijkheid:** WCAG 2.2 AA, toetsenbordbediening, zichtbare focusrand en automatische `axe-core`-controle.
