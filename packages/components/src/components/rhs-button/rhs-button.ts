@@ -1,5 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { customElement, property, state } from 'lit/decorators.js';
 import { isKnownIcon, renderIconSvg, RHS_ICONS } from '../../utils/icons.js';
 import { validateEnum, warnDev } from '../../utils/warn.js';
 
@@ -27,6 +27,8 @@ export type RhsButtonType = (typeof RHS_BUTTON_TYPES)[number];
  */
 @customElement('rhs-button')
 export class RhsButton extends LitElement {
+  static formAssociated = true;
+
   static override styles = css`
     :host {
       display: inline-block;
@@ -273,6 +275,17 @@ export class RhsButton extends LitElement {
   @property({ type: Boolean, reflect: true })
   disabled = false;
 
+  @state()
+  private formDisabled = false;
+
+  formDisabledCallback(disabled: boolean): void {
+    this.formDisabled = disabled;
+  }
+
+  private get isEffectivelyDisabled(): boolean {
+    return this.disabled || this.formDisabled || Boolean(this.closest('fieldset[disabled]'));
+  }
+
   private get resolvedVariant(): RhsButtonVariant {
     return validateEnum('rhs-button', 'variant', this.variant, RHS_BUTTON_VARIANTS, 'default');
   }
@@ -308,7 +321,7 @@ export class RhsButton extends LitElement {
   }
 
   private handleClick(event: MouseEvent): void {
-    if (this.disabled) {
+    if (this.isEffectivelyDisabled) {
       event.preventDefault();
       event.stopImmediatePropagation();
       return;
@@ -365,14 +378,16 @@ export class RhsButton extends LitElement {
       ${iconPosition === 'end' ? iconSvg : nothing}
     `;
 
+    const isDisabled = this.isEffectivelyDisabled;
+
     if (this.href) {
       return html`
         <a
           part="button"
           class=${classes}
-          href=${this.disabled ? nothing : this.href}
-          aria-disabled=${this.disabled ? 'true' : nothing}
-          tabindex=${this.disabled ? '-1' : nothing}
+          href=${isDisabled ? nothing : this.href}
+          aria-disabled=${isDisabled ? 'true' : nothing}
+          tabindex=${isDisabled ? '-1' : nothing}
           @click=${this.handleClick}
         >
           ${content}
@@ -385,7 +400,7 @@ export class RhsButton extends LitElement {
         part="button"
         class=${classes}
         type=${this.resolvedType}
-        ?disabled=${this.disabled}
+        ?disabled=${isDisabled}
         @click=${this.handleClick}
       >
         ${content}

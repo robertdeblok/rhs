@@ -113,6 +113,26 @@ describe('rhs-button', () => {
     expect(resetSpy).toHaveBeenCalledTimes(1);
   });
 
+  it('neemt disabled-status over van een bovenliggende <fieldset disabled>', async () => {
+    const form = document.createElement('form');
+    form.innerHTML = '<fieldset disabled><rhs-button type="submit">Verstuur</rhs-button></fieldset>';
+    document.body.appendChild(form);
+    const btn = form.querySelector('rhs-button') as RhsButton;
+    await btn.updateComplete;
+
+    const inner = btn.shadowRoot?.querySelector('button');
+    expect(inner?.disabled).toBe(true);
+
+    const requestSubmitSpy = vi.spyOn(form, 'requestSubmit').mockImplementation(() => {});
+    inner?.click();
+    expect(requestSubmitSpy).not.toHaveBeenCalled();
+
+    // Ook via formDisabledCallback
+    btn.formDisabledCallback(true);
+    await btn.updateComplete;
+    expect(btn.shadowRoot?.querySelector('button')?.disabled).toBe(true);
+  });
+
   it('valt terug op standaardwaarde en waarschuwt bij ongeldige attributen', async () => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const el = await mountButton(
