@@ -49,12 +49,18 @@ const meta: Meta<RhsTableArgs> = {
 export default meta;
 type Story = StoryObj<RhsTableArgs>;
 
+const nativeTableArgTypes = {
+  rows: { table: { disable: true } },
+  columns: { table: { disable: true } },
+  caption: { table: { disable: true } },
+};
+
 export const Minimumloon2027: Story = {
+  argTypes: nativeTableArgTypes,
   args: {
     rowHeaders: true,
     noColumnHeaders: false,
     numericColumns: '2',
-    caption: '',
   },
   render: (args) => html`
     <rhs-table
@@ -106,6 +112,7 @@ export const PrototypeGenerator: Story = {
 };
 
 export const BredeTabelScroll: Story = {
+  argTypes: nativeTableArgTypes,
   args: {
     rowHeaders: true,
     noColumnHeaders: false,
@@ -140,6 +147,7 @@ export const BredeTabelScroll: Story = {
 };
 
 export const ZonderKolomkoppen: Story = {
+  argTypes: nativeTableArgTypes,
   args: {
     rowHeaders: true,
     noColumnHeaders: true,
