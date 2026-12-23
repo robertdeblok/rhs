@@ -191,9 +191,10 @@ export class RhsTable extends LitElement {
 
   private parseNumericColumns(): Set<number> {
     const result = new Set<number>();
-    if (!this.numericColumns.trim()) return result;
+    const raw = (this.numericColumns ?? '').trim();
+    if (!raw) return result;
 
-    for (const part of this.numericColumns.split(',')) {
+    for (const part of raw.split(',')) {
       const trimmed = part.trim();
       if (!trimmed) continue;
       const num = Number(trimmed);
@@ -240,7 +241,7 @@ export class RhsTable extends LitElement {
     const rowCount = this.parsePositiveInt('rows', this.rows, 2);
     const colCount = this.parsePositiveInt('columns', this.columns, 2);
 
-    const captionText = this.caption.trim();
+    const captionText = (this.caption ?? '').trim();
     if (!captionText) {
       warnDev(
         'rhs-table',
@@ -292,17 +293,18 @@ export class RhsTable extends LitElement {
 
   private applyTableEnhancements(table: HTMLTableElement, container: HTMLDivElement): void {
     // Caption aanvullen bij native tabel als die nog ontbreekt en caption-attribuut is gezet
+    const captionText = (this.caption ?? '').trim();
     let captionEl = table.querySelector('caption');
-    if (!captionEl && this.caption.trim()) {
+    if (!captionEl && captionText) {
       captionEl = document.createElement('caption');
-      captionEl.textContent = this.caption.trim();
+      captionEl.textContent = captionText;
       captionEl.setAttribute('data-rhs-caption', 'true');
       table.prepend(captionEl);
     } else if (captionEl?.hasAttribute('data-rhs-caption')) {
-      captionEl.textContent = this.caption.trim();
+      captionEl.textContent = captionText;
     }
 
-    const regionLabel = captionEl?.textContent?.trim() || this.caption.trim() || 'Gegevenstabel';
+    const regionLabel = captionEl?.textContent?.trim() || captionText || 'Gegevenstabel';
     container.setAttribute('aria-label', regionLabel);
 
     // Numerieke kolommen (1-gebaseerd)

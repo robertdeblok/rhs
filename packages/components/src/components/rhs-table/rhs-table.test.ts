@@ -86,4 +86,20 @@ describe('rhs-table', () => {
     expect(warnSpy).toHaveBeenCalled();
     warnSpy.mockRestore();
   });
+
+  it('werkt zonder fouten bij verwijderen van numeric-columns en caption attributen', async () => {
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const el = await mountTable(
+      '<rhs-table rows="2" columns="2" caption="Oude titel" numeric-columns="2"></rhs-table>'
+    );
+    expect(el.querySelectorAll('.rhs-table__cell--numeric').length).toBeGreaterThan(0);
+
+    el.removeAttribute('numeric-columns');
+    el.removeAttribute('caption');
+    await el.updateComplete;
+
+    expect(el.querySelectorAll('.rhs-table__cell--numeric')).toHaveLength(0);
+    expect(el.querySelector('caption')?.textContent).toBe('Tabel');
+    warnSpy.mockRestore();
+  });
 });
