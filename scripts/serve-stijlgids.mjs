@@ -18,8 +18,21 @@ const MIME = {
 };
 
 const server = http.createServer((req, res) => {
-  const urlPath = (req.url || '/').split('?')[0];
-  let filePath = path.join(ROOT, urlPath === '/' ? 'index.html' : urlPath);
+  let rawPath = (req.url || '/').split('?')[0];
+  try {
+    rawPath = decodeURIComponent(rawPath);
+  } catch {
+    res.writeHead(400);
+    res.end('Bad request');
+    return;
+  }
+  const relativePath = rawPath === '/' ? 'index.html' : rawPath.replace(/^\/+/, '');
+  let filePath = path.resolve(ROOT, relativePath);
+  if (filePath !== ROOT && !filePath.startsWith(ROOT + path.sep)) {
+    res.writeHead(403);
+    res.end('Forbidden');
+    return;
+  }
   if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
     filePath = path.join(filePath, 'index.html');
   }
