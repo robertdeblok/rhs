@@ -1,0 +1,72 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as SearchBarStories from './rhs-search-bar.stories';
+
+<Meta of={SearchBarStories} />
+
+# Zoekveld (`<rhs-search-bar>`)
+
+Met `<rhs-search-bar>` bied je een toegankelijk zoekformulier (`<form role="search">`) met native `<input type="search">`, verzendknop en optionele wisknop.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={SearchBarStories.Standaard} />
+<Controls of={SearchBarStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-search-bar
+  action="/zoeken"
+  name="trefwoord"
+  label="Zoeken op Rijksoverheid.nl"
+  clearable
+></rhs-search-bar>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsSearchBar } from '@rhs/react';
+
+export function Zoeken() {
+  return (
+    <RhsSearchBar
+      label="Zoeken op Rijksoverheid.nl"
+      clearable
+      onRhsSearch={(event) => console.log(event.detail.value)}
+    />
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={SearchBarStories} />
+
+## Varianten en toestanden
+
+Zoekveld met ingevulde zoekterm en actieve wisknop (`clearable`).
+
+<Canvas of={SearchBarStories.MetWaardeEnWisknop} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** voor sitebreed zoeken in de titelbalk of boven zoek- en filteroverzichten.
+- **Niet gebruiken:** voor gewone tekstinvoer in formulieren; daarvoor komt `<rhs-text-input>` in Fase 3.
+
+## Toegankelijkheid
+
+- **Landmark en label:** gebruikt `<form role="search">` en een gekoppeld `<label for="rhs-search-input">`.
+- **Toetsenbord:** `Enter` dient het formulier in (`rhs-search`); de wisknop zet focus terug in het zoekveld.
+- **Events:** bij een lege `action` wordt `preventDefault()` aangeroepen en `rhs-search` afgevuurd; met `action` werkt een standaard GET-submit.
+
+## Herkomst
+
+- **Visuele referentie:** [Rijksoverheid.nl](https://www.rijksoverheid.nl/)
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).

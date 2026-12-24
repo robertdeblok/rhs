@@ -1,0 +1,70 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as NavBarStories from './rhs-nav-bar.stories';
+
+<Meta of={NavBarStories} />
+
+# Titelbalk (`<rhs-nav-bar>`)
+
+Met `<rhs-nav-bar>` toon je de logoblauwe titelbalk met kenmerkende afgeronde hoek (`40px`) en ruimte voor hoofdnavigatie of een zoekveld.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={NavBarStories.Standaard} />
+<Controls of={NavBarStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-nav-bar page-title="Rijksoverheid" subtitle="Informatie van de Rijksoverheid">
+  <a href="/actueel">Actueel</a>
+  <a href="/onderwerpen">Onderwerpen</a>
+  <a href="/ministeries">Ministeries</a>
+</rhs-nav-bar>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsNavBar } from '@rhs/react';
+
+export function Titelbalk() {
+  return (
+    <RhsNavBar pageTitle="Rijksoverheid" subtitle="Informatie van de Rijksoverheid">
+      <a href="/actueel">Actueel</a>
+      <a href="/onderwerpen">Onderwerpen</a>
+    </RhsNavBar>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={NavBarStories} />
+
+## Varianten en toestanden
+
+Titelbalk gecombineerd met `<rhs-search-bar>`.
+
+<Canvas of={NavBarStories.MetZoekbalk} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** direct onder `<rhs-header>` voor hoofdnavigatie, thematitel of zoekveld.
+- **Niet gebruiken:** als vervanging van de `<h1>`-paginatitel; plaats de `<h1>` in `<main>` met `<rhs-heading level="1">`.
+
+## Toegankelijkheid
+
+- **Koppenhiërarchie:** gebruikt `<p>` in plaats van `<h1>`, zodat de hoofdinhoud zijn eigen unieke `<h1>` behoudt.
+- **Contrast:** witte tekst (`--rhs-color-text-inverse`) op logoblauw (`--rhs-color-brand`, contrast > 10:1).
+- **Toetsenbord:** geslotte links krijgen een zichtbare focusrand en breken netjes af op smalle schermen (`320px`).
+
+## Herkomst
+
+- **Visuele referentie:** [Rijksoverheid.nl](https://www.rijksoverheid.nl/)
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).

@@ -1,0 +1,73 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as HeaderStories from './rhs-header.stories';
+
+<Meta of={HeaderStories} />
+
+# Header met logo (`<rhs-header>`)
+
+Met `<rhs-header>` plaats je de bovenbalk van de pagina met skiplink, neutraal logo-vlak en organisatienaam (en optioneel een suborganisatie zoals een ministerie).
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek. Het officiële rijkslogo is vervangen door een neutraal kleurvlak.
+
+## Werkend voorbeeld
+
+<Canvas of={HeaderStories.Standaard} />
+<Controls of={HeaderStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-header
+  organisation="Rijksoverheid"
+  sub-organisation="Ministerie van Sociale Zaken en Werkgelegenheid"
+  home-href="/"
+  skip-target="#main-content"
+></rhs-header>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsHeader } from '@rhs/react';
+
+export function PaginaHeader() {
+  return (
+    <RhsHeader
+      organisation="Rijksoverheid"
+      subOrganisation="Ministerie van Sociale Zaken en Werkgelegenheid"
+      homeHref="/"
+      skipTarget="#main-content"
+    />
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={HeaderStories} />
+
+## Varianten en toestanden
+
+Header met een ministerie als suborganisatie.
+
+<Canvas of={HeaderStories.MetMinisterie} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** eenmaal bovenaan elke pagina als herkenbaar `<header>`-landmark met skiplink.
+- **Niet gebruiken:** voor sectiekoppen binnen een pagina; gebruik daarvoor `<rhs-heading>` of `<rhs-nav-bar>`.
+
+## Toegankelijkheid
+
+- **Skiplink:** de eerste focusbare link (`Ga direct naar inhoud`) springt naar `skip-target` en wordt zichtbaar bij toetsenbordfocus.
+- **Landmark:** gebruikt een native `<header>`-element en een decoratief logo-vlak (`aria-hidden="true"`).
+- **Focus:** duidelijke focusrand via `--rhs-color-focus` op skiplink en homelink.
+
+## Herkomst
+
+- **Visuele referentie:** [Rijksoverheid.nl](https://www.rijksoverheid.nl/)
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` zonder gelicentieerde rijkslogo-assets (zie `docs/hergebruik.md`).

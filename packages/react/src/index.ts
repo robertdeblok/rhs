@@ -3,16 +3,22 @@ import { createComponent, type EventName } from '@lit/react';
 import {
   RhsAccordion as RhsAccordionElement,
   RhsAccordionItem as RhsAccordionItemElement,
+  RhsBackToTop as RhsBackToTopElement,
+  RhsBreadcrumbs as RhsBreadcrumbsElement,
   RhsButton as RhsButtonElement,
   RhsDownload as RhsDownloadElement,
+  RhsFooter as RhsFooterElement,
+  RhsHeader as RhsHeaderElement,
   RhsHeading as RhsHeadingElement,
   RhsIcon as RhsIconElement,
   RhsImage as RhsImageElement,
   RhsLink as RhsLinkElement,
   RhsLinksList as RhsLinksListElement,
   RhsMetaData as RhsMetaDataElement,
+  RhsNavBar as RhsNavBarElement,
   RhsNotification as RhsNotificationElement,
   RhsRichText as RhsRichTextElement,
+  RhsSearchBar as RhsSearchBarElement,
   RhsTable as RhsTableElement,
 } from '@rhs/components';
 
@@ -97,6 +103,46 @@ export const RhsDownload = createComponent({
 export const RhsNotification = createComponent({
   tagName: 'rhs-notification',
   elementClass: RhsNotificationElement,
+  react: React,
+});
+
+export const RhsHeader = createComponent({
+  tagName: 'rhs-header',
+  elementClass: RhsHeaderElement,
+  react: React,
+});
+
+export const RhsNavBar = createComponent({
+  tagName: 'rhs-nav-bar',
+  elementClass: RhsNavBarElement,
+  react: React,
+});
+
+export const RhsBreadcrumbs = createComponent({
+  tagName: 'rhs-breadcrumbs',
+  elementClass: RhsBreadcrumbsElement,
+  react: React,
+});
+
+export const RhsSearchBar = createComponent({
+  tagName: 'rhs-search-bar',
+  elementClass: RhsSearchBarElement,
+  react: React,
+  events: {
+    onRhsSearch: 'rhs-search' as EventName<CustomEvent<{ value: string }>>,
+    onRhsClear: 'rhs-clear' as EventName<CustomEvent<void>>,
+  },
+});
+
+export const RhsBackToTop = createComponent({
+  tagName: 'rhs-back-to-top',
+  elementClass: RhsBackToTopElement,
+  react: React,
+});
+
+export const RhsFooter = createComponent({
+  tagName: 'rhs-footer',
+  elementClass: RhsFooterElement,
   react: React,
 });
 
