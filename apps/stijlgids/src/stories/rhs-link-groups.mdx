@@ -1,0 +1,81 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as LinkGroupsStories from './rhs-link-groups.stories';
+
+<Meta of={LinkGroupsStories} />
+
+# Gegroepeerde linklijst (`<rhs-link-groups>`)
+
+Met `<rhs-link-groups>` plaats je meerdere `<rhs-links-list>`-secties overzichtelijk naast elkaar in 1, 2 of 3 responsieve kolommen.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={LinkGroupsStories.Standaard} />
+<Controls of={LinkGroupsStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-link-groups columns="3" heading-level="2">
+  <rhs-links-list heading="Loon en inkomen">
+    <ul>
+      <li><a href="/onderwerpen/minimumloon">Minimumloon</a></li>
+      <li><a href="/onderwerpen/vakantiedagen-en-vakantiegeld">Vakantiegeld</a></li>
+    </ul>
+  </rhs-links-list>
+  <rhs-links-list heading="Contract en ontslag">
+    <ul>
+      <li><a href="/onderwerpen/ontslag">Ontslag</a></li>
+    </ul>
+  </rhs-links-list>
+</rhs-link-groups>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsLinkGroups, RhsLinksList } from '@rhs/react';
+
+export function ThemaGroepen() {
+  return (
+    <RhsLinkGroups columns={3} headingLevel={2}>
+      <RhsLinksList heading="Loon en inkomen">
+        <ul>
+          <li><a href="/onderwerpen/minimumloon">Minimumloon</a></li>
+        </ul>
+      </RhsLinksList>
+    </RhsLinkGroups>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={LinkGroupsStories} />
+
+## Varianten en toestanden
+
+Variant met twee kolommen op middelgrote en brede schermen.
+
+<Canvas of={LinkGroupsStories.TweeKolommen} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** op themaoverzichten, A-Z-pagina's en sitemaps waar links per categorie zijn gegroepeerd.
+- **Niet gebruiken:** voor een enkele lijst links; gebruik dan direct `<rhs-links-list>`.
+
+## Toegankelijkheid
+
+- **Leesbaar zonder JavaScript:** alle onderliggende lijsten en links blijven in de Light DOM.
+- **Consistente koppenhiërarchie:** geeft `heading-level` automatisch door aan kind-`<rhs-links-list>`-elementen zonder eigen `heading-level`.
+- **Responsief:** schaalt van 1 kolom op smalle schermen (`320px`) naar 2 of 3 kolommen zonder horizontale scroll.
+
+## Herkomst
+
+- **Visuele referentie:** [Rijksoverheid.nl — Onderwerpen A-Z en themaoverzichten](https://www.rijksoverheid.nl/onderwerpen)
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).

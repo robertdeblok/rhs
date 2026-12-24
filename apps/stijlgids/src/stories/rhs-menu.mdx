@@ -1,0 +1,85 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as MenuStories from './rhs-menu.stories';
+
+<Meta of={MenuStories} />
+
+# Menu (`<rhs-menu>` en `<rhs-menu-item>`)
+
+Met `<rhs-menu>` en `<rhs-menu-item>` maak je een sub- of themamenu in lijstvorm of als prominente tegels met beschrijving en icoon.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={MenuStories.Standaard} />
+<Controls of={MenuStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-menu prominent label="Themamenu Werk">
+  <rhs-menu-item
+    href="/onderwerpen/minimumloon"
+    title="Minimumloon"
+    description="Bedragen, uurloon en regels."
+    icon="arrow-right"
+    current
+  ></rhs-menu-item>
+  <rhs-menu-item
+    href="/onderwerpen/ontslag"
+    title="Ontslag"
+    description="Opzegtermijn en transitievergoeding."
+    icon="arrow-right"
+  ></rhs-menu-item>
+</rhs-menu>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsMenu, RhsMenuItem } from '@rhs/react';
+
+export function ThemaMenu() {
+  return (
+    <RhsMenu prominent label="Themamenu Werk">
+      <RhsMenuItem
+        href="/onderwerpen/minimumloon"
+        title="Minimumloon"
+        description="Bedragen, uurloon en regels."
+        icon="arrow-right"
+        current
+      />
+    </RhsMenu>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={MenuStories} />
+
+## Varianten en toestanden
+
+Prominente weergave met tegels in 1, 2 of 3 kolommen afhankelijk van de schermbreedte.
+
+<Canvas of={MenuStories.Prominent} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** voor themamenu's, subnavigatie of toptaken met een korte toelichting.
+- **Niet gebruiken:** voor kruimelpad (`<rhs-breadcrumbs>`) of een eenvoudige opsomming van links (`<rhs-links-list>`).
+
+## Toegankelijkheid
+
+- **Landmark en lijst:** rendert `<nav aria-label="...">` met `role="list"` en `role="listitem"` op `<rhs-menu-item>`.
+- **Huidige pagina:** het attribuut `current` zet `aria-current="page"` op de onderliggende `<a>`.
+- **Toetsenbord:** elk item is een native `<a>` met duidelijke focusrand.
+
+## Herkomst
+
+- **Visuele referentie:** [Rijksoverheid.nl — Thema Werk](https://www.rijksoverheid.nl/onderwerpen/themas/werk)
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).

@@ -61,6 +61,17 @@ const FASE_2A_STORIES = [
   'navigatie-footer-rhs-footer--standaard',
 ];
 
+const FASE_2B_STORIES = [
+  'navigatie-menu-rhs-menu--standaard',
+  'navigatie-menu-rhs-menu--prominent',
+  'navigatie-gegroepeerde-linklijst-rhs-link-groups--standaard',
+  'navigatie-gegroepeerde-linklijst-rhs-link-groups--twee-kolommen',
+  'navigatie-zie-ook-rhs-related--standaard',
+  'navigatie-paginering-rhs-pagination--standaard',
+  'navigatie-paginering-rhs-pagination--eerste-pagina',
+  'templates-themaoverzicht-werk-fase-2--themaoverzicht-werk',
+];
+
 test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
   test('bevat noindex meta-tag en zichtbare niet-officiële disclaimer', async ({ page }) => {
     await page.goto('/');
@@ -79,6 +90,7 @@ test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
     ...FASE_1A_STORIES,
     ...FASE_1B_STORIES,
     ...FASE_2A_STORIES,
+    ...FASE_2B_STORIES,
   ]) {
     test(`axe-core WCAG 2.2 AA zonder overtredingen: ${storyId}`, async ({ page }) => {
       await page.goto(`/iframe.html?id=${storyId}&viewMode=story`);
@@ -161,6 +173,7 @@ test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
       { slug: 'rhs-header', storyId: 'navigatie-header-met-logo-rhs-header--met-ministerie' },
       { slug: 'rhs-footer', storyId: 'navigatie-footer-rhs-footer--standaard' },
       { slug: 'minimumloon-inhoudspagina', storyId: 'templates-inhoudspagina-minimumloon-fase-1--minimumloon-inhoudspagina' },
+      { slug: 'themaoverzicht-werk', storyId: 'templates-themaoverzicht-werk-fase-2--themaoverzicht-werk' },
     ];
 
     for (const vp of viewports) {
