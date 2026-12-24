@@ -28,7 +28,7 @@ export const ThemaoverzichtWerk: Story = {
         <rhs-search-bar
           action="https://www.rijksoverheid.nl/zoeken"
           name="trefwoord"
-          label="Zoeken binnen Werk"
+          label="Zoeken op Rijksoverheid.nl"
           clearable
         ></rhs-search-bar>
       </rhs-nav-bar>
