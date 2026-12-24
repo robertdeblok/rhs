@@ -1,5 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
-import { customElement, property, query } from 'lit/decorators.js';
+import { customElement, property, query, state } from 'lit/decorators.js';
 import { renderIconSvg } from '../../utils/icons.js';
 
 /**
@@ -167,7 +167,11 @@ export class RhsImage extends LitElement {
   @query('dialog')
   private dialogEl?: HTMLDialogElement;
 
+  @state()
+  private dialogOpen = false;
+
   private openDialog(): void {
+    this.dialogOpen = true;
     if (this.dialogEl && typeof this.dialogEl.showModal === 'function') {
       this.dialogEl.showModal();
     } else if (this.dialogEl) {
@@ -176,11 +180,16 @@ export class RhsImage extends LitElement {
   }
 
   private closeDialog(): void {
+    this.dialogOpen = false;
     if (this.dialogEl && typeof this.dialogEl.close === 'function') {
       this.dialogEl.close();
     } else if (this.dialogEl) {
       this.dialogEl.removeAttribute('open');
     }
+  }
+
+  private handleDialogClose(): void {
+    this.dialogOpen = false;
   }
 
   override render() {
@@ -201,7 +210,7 @@ export class RhsImage extends LitElement {
                 <button
                   type="button"
                   class="rhs-image__enlarge"
-                  aria-label="Afbeelding vergroten"
+                  aria-label="Vergroot afbeelding"
                   @click=${this.openDialog}
                 >
                   ${renderIconSvg('search', 'rhs-image__icon')}
@@ -222,14 +231,20 @@ export class RhsImage extends LitElement {
 
       ${this.enlargeable
         ? html`
-            <dialog class="rhs-image__dialog" aria-label="Vergrote afbeelding">
+            <dialog
+              class="rhs-image__dialog"
+              aria-label="Vergrote afbeelding"
+              @close=${this.handleDialogClose}
+            >
               <div class="rhs-image__dialog-bar">
                 <button type="button" class="rhs-image__close" @click=${this.closeDialog}>
                   ${renderIconSvg('close', 'rhs-image__icon')}
                   <span>Sluiten</span>
                 </button>
               </div>
-              <img class="rhs-image__img" src=${cleanSrc} alt=${cleanAlt} />
+              ${this.dialogOpen
+                ? html`<img class="rhs-image__img" src=${cleanSrc} alt=${cleanAlt} />`
+                : nothing}
               ${cleanCaption || cleanCredits
                 ? html`
                     <p class="rhs-image__caption">
