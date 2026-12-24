@@ -25,7 +25,12 @@ export const ThemaoverzichtWerk: Story = {
       ></rhs-header>
 
       <rhs-nav-bar page-title="Werk" subtitle="Informatie over werk, inkomen, verlof en ondernemen">
-        <rhs-search-bar label="Zoeken binnen Werk" clearable></rhs-search-bar>
+        <rhs-search-bar
+          action="https://www.rijksoverheid.nl/zoeken"
+          name="trefwoord"
+          label="Zoeken binnen Werk"
+          clearable
+        ></rhs-search-bar>
       </rhs-nav-bar>
 
       <main
