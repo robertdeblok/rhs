@@ -95,6 +95,26 @@ export class RhsAccordionItem extends LitElement {
   @property({ type: Boolean, reflect: true })
   open = false;
 
+  private emitToggle(open: boolean): void {
+    this.dispatchEvent(
+      new CustomEvent('rhs-toggle', {
+        bubbles: true,
+        composed: true,
+        detail: {
+          open,
+          title: (this.title ?? '').trim(),
+        },
+      })
+    );
+  }
+
+  /** @internal */
+  closeFromAccordion(): void {
+    if (!this.open) return;
+    this.open = false;
+    this.emitToggle(false);
+  }
+
   private handleToggle(event: Event): void {
     const details = event.currentTarget as HTMLDetailsElement;
     const nextOpen = details.open;
@@ -102,16 +122,7 @@ export class RhsAccordionItem extends LitElement {
       return;
     }
     this.open = nextOpen;
-    this.dispatchEvent(
-      new CustomEvent('rhs-toggle', {
-        bubbles: true,
-        composed: true,
-        detail: {
-          open: nextOpen,
-          title: (this.title ?? '').trim(),
-        },
-      })
-    );
+    this.emitToggle(nextOpen);
   }
 
   override render() {
@@ -195,20 +206,34 @@ export class RhsAccordion extends LitElement {
     return 2;
   }
 
+  private get accordionItems(): RhsAccordionItem[] {
+    return Array.from(this.children).filter(
+      (child): child is RhsAccordionItem => child.tagName.toLowerCase() === 'rhs-accordion-item'
+    );
+  }
+
+  private enforceSingleOpen(keepOpen?: EventTarget | null): void {
+    if (!this.single) return;
+    let keptOne = false;
+    for (const item of this.accordionItems) {
+      if (!item.open) continue;
+      if (keepOpen) {
+        if (item !== keepOpen) {
+          item.closeFromAccordion();
+        }
+      } else if (!keptOne) {
+        keptOne = true;
+      } else {
+        item.closeFromAccordion();
+      }
+    }
+  }
+
   private handleChildToggle = (event: Event): void => {
     if (!this.single) return;
     const customEvent = event as CustomEvent<{ open: boolean }>;
     if (!customEvent.detail?.open) return;
-
-    const target = event.target;
-    const items = Array.from(this.children).filter(
-      (child): child is RhsAccordionItem => child.tagName.toLowerCase() === 'rhs-accordion-item'
-    );
-    for (const item of items) {
-      if (item !== target && item.open) {
-        item.open = false;
-      }
-    }
+    this.enforceSingleOpen(event.target);
   };
 
   override connectedCallback(): void {
@@ -219,6 +244,12 @@ export class RhsAccordion extends LitElement {
   override disconnectedCallback(): void {
     this.removeEventListener('rhs-toggle', this.handleChildToggle);
     super.disconnectedCallback();
+  }
+
+  protected override updated(): void {
+    if (this.single) {
+      this.enforceSingleOpen();
+    }
   }
 
   private renderHeading() {
