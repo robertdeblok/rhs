@@ -1,5 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
-import { customElement, property } from 'lit/decorators.js';
+import { customElement, property, state } from 'lit/decorators.js';
 
 /**
  * `<rhs-video>` — Toegankelijke videospeler op basis van native `<video>` met ondertiteling, audiodescriptie en transcript.
@@ -107,6 +107,18 @@ export class RhsVideo extends LitElement {
   @property({ type: String })
   transcript = '';
 
+  @state()
+  private hasSlottedTranscript = false;
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.syncTranscriptSlot();
+  }
+
+  private syncTranscriptSlot = (): void => {
+    this.hasSlottedTranscript = Boolean(this.querySelector('[slot="transcript"]'));
+  };
+
   override render() {
     const cleanSrc = (this.src ?? '').trim();
     const cleanPoster = (this.poster ?? '').trim();
@@ -114,6 +126,7 @@ export class RhsVideo extends LitElement {
     const cleanCaptions = (this.captions ?? '').trim();
     const cleanAudioDesc = (this.audioDescription ?? '').trim();
     const cleanTranscript = (this.transcript ?? '').trim();
+    const showTranscript = Boolean(cleanTranscript || this.hasSlottedTranscript);
 
     return html`
       <figure part="figure" class="rhs-video">
@@ -122,6 +135,7 @@ export class RhsVideo extends LitElement {
           class="rhs-video__player"
           controls
           preload="metadata"
+          crossorigin=${cleanCaptions ? 'anonymous' : nothing}
           src=${cleanSrc || nothing}
           poster=${cleanPoster || nothing}
           aria-label=${cleanTitle || 'Video'}
@@ -140,17 +154,13 @@ export class RhsVideo extends LitElement {
               </div>
             `
           : nothing}
-        ${cleanTranscript
-          ? html`
-              <details class="rhs-video__transcript">
-                <summary>Uitgeschreven tekst (transcript)</summary>
-                <div class="rhs-video__transcript-body">
-                  <p>${cleanTranscript}</p>
-                  <slot name="transcript"></slot>
-                </div>
-              </details>
-            `
-          : nothing}
+        <details class="rhs-video__transcript" ?hidden=${!showTranscript}>
+          <summary>Uitgeschreven tekst (transcript)</summary>
+          <div class="rhs-video__transcript-body">
+            ${cleanTranscript ? html`<p>${cleanTranscript}</p>` : nothing}
+            <slot name="transcript" @slotchange=${this.syncTranscriptSlot}></slot>
+          </div>
+        </details>
       </figure>
     `;
   }
