@@ -1,0 +1,85 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as FooterStories from './rhs-footer.stories';
+
+<Meta of={FooterStories} />
+
+# Footer (`<rhs-footer>`)
+
+Met `<rhs-footer>` plaats je de logoblauwe voettekst met afgeronde hoek (`40px`), payoff en flexibele kolommen met servicelinks.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={FooterStories.Standaard} />
+<Controls of={FooterStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-footer payoff="De Rijksoverheid. Voor Nederland">
+  <section>
+    <h2>Service</h2>
+    <ul>
+      <li><a href="/contact">Contact</a></li>
+      <li><a href="/sitemap">Sitemap</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Over deze site</h2>
+    <ul>
+      <li><a href="/privacy">Privacy</a></li>
+      <li><a href="/toegankelijkheid">Toegankelijkheid</a></li>
+    </ul>
+  </section>
+</rhs-footer>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsFooter } from '@rhs/react';
+
+export function PaginaFooter() {
+  return (
+    <RhsFooter payoff="De Rijksoverheid. Voor Nederland">
+      <section>
+        <h2>Service</h2>
+        <ul>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </section>
+    </RhsFooter>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={FooterStories} />
+
+## Varianten en toestanden
+
+De kolommen schalen automatisch van één kolom op smalle schermen (`320px`) naar meerdere kolommen naast de payoff op brede schermen.
+
+<Canvas of={FooterStories.Standaard} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** eenmaal onderaan elke pagina als vast `<footer>`-landmark met service- en juridische links.
+- **Niet gebruiken:** voor inhoudelijke verwijzingen binnen een artikel; gebruik daarvoor `<rhs-links-list>` of `<rhs-related>`.
+
+## Toegankelijkheid
+
+- **Landmark:** rendert een native `<footer>`-element.
+- **Leesbaar zonder JavaScript:** linkkolommen staan als gewone `<section>`- en `<ul>`-elementen in de Light DOM.
+- **Contrast:** witte koppen en links (`--rhs-color-text-inverse`) op logoblauw (`--rhs-color-brand`, contrast > 10:1).
+
+## Herkomst
+
+- **Visuele referentie:** [Rijksoverheid.nl](https://www.rijksoverheid.nl/)
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).

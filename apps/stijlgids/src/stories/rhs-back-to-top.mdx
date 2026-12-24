@@ -1,0 +1,61 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as BackToTopStories from './rhs-back-to-top.stories';
+
+<Meta of={BackToTopStories} />
+
+# Terug naar boven (`<rhs-back-to-top>`)
+
+Met `<rhs-back-to-top>` geef je bezoekers onderaan langere pagina's een directe link om terug te keren naar het begin van de pagina.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={BackToTopStories.Standaard} />
+<Controls of={BackToTopStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-back-to-top target="#top" label="Terug naar boven"></rhs-back-to-top>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsBackToTop } from '@rhs/react';
+
+export function NaarBoven() {
+  return <RhsBackToTop target="#top" label="Terug naar boven" />;
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={BackToTopStories} />
+
+## Varianten en toestanden
+
+Variant met aangepaste Nederlandse linktekst.
+
+<Canvas of={BackToTopStories.AangepastLabel} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** onderaan lange lees- of overzichtspagina's, direct boven de footer.
+- **Niet gebruiken:** voor navigatie naar een andere pagina; gebruik daarvoor `<rhs-link>` of `<rhs-button href="...">`.
+
+## Toegankelijkheid
+
+- **Native link:** rendert een echt `<a>`-element met pijl-omhoog icoon (`aria-hidden="true"`).
+- **Focus en beweging:** verplaatst focus naar het doelelement en respecteert `prefers-reduced-motion: reduce`.
+- **Contrast:** actieblauw (`--rhs-color-action`) op licht vlak (`--rhs-color-surface-subtle`, contrast > 4,5:1).
+
+## Herkomst
+
+- **Visuele referentie:** [Rijksoverheid.nl](https://www.rijksoverheid.nl/)
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).

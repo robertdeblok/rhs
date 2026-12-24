@@ -1,0 +1,76 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as BreadcrumbsStories from './rhs-breadcrumbs.stories';
+
+<Meta of={BreadcrumbsStories} />
+
+# Kruimelpad (`<rhs-breadcrumbs>`)
+
+Met `<rhs-breadcrumbs>` toon je de positie van de huidige pagina in de sitestructuur op basis van een native `<nav>` en `<ol>` in de Light DOM.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={BreadcrumbsStories.Standaard} />
+<Controls of={BreadcrumbsStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-breadcrumbs label="Kruimelpad">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <li><a href="/onderwerpen">Onderwerpen</a></li>
+    <li><a href="/onderwerpen/werk">Werk</a></li>
+    <li><span>Minimumloon</span></li>
+  </ol>
+</rhs-breadcrumbs>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsBreadcrumbs } from '@rhs/react';
+
+export function Kruimelpad() {
+  return (
+    <RhsBreadcrumbs label="Kruimelpad">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/onderwerpen/werk">Werk</a></li>
+        <li><span>Minimumloon</span></li>
+      </ol>
+    </RhsBreadcrumbs>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={BreadcrumbsStories} />
+
+## Varianten en toestanden
+
+Je kunt ook directe `<a>`- en `<span>`-elementen plaatsen; `<rhs-breadcrumbs>` wikkelt ze automatisch in een `<nav><ol>`.
+
+<Canvas of={BreadcrumbsStories.DirecteItems} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** op alle onderliggende pagina's zodat bezoekers zien waar ze zich bevinden en één niveau omhoog kunnen.
+- **Niet gebruiken:** op de homepage of voor processtappen in een formulier.
+
+## Toegankelijkheid
+
+- **Leesbaar zonder JavaScript:** de `<ol>` en `<a>`-links staan direct in de Light DOM.
+- **Huidige pagina:** het laatste item zonder link krijgt automatisch `aria-current="page"`.
+- **Landmark:** gebruikt `<nav aria-label="...">` (standaard `Kruimelpad`) en `role="list"` op de `<ol>`.
+
+## Herkomst
+
+- **Visuele referentie:** [Rijksoverheid.nl — Minimumloon](https://www.rijksoverheid.nl/onderwerpen/minimumloon)
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).

@@ -48,6 +48,19 @@ const FASE_1B_STORIES = [
   'templates-inhoudspagina-minimumloon-fase-1--minimumloon-inhoudspagina',
 ];
 
+const FASE_2A_STORIES = [
+  'navigatie-header-met-logo-rhs-header--standaard',
+  'navigatie-header-met-logo-rhs-header--met-ministerie',
+  'navigatie-titelbalk-rhs-nav-bar--standaard',
+  'navigatie-titelbalk-rhs-nav-bar--met-zoekbalk',
+  'navigatie-kruimelpad-rhs-breadcrumbs--standaard',
+  'navigatie-kruimelpad-rhs-breadcrumbs--directe-items',
+  'navigatie-zoekveld-rhs-search-bar--standaard',
+  'navigatie-zoekveld-rhs-search-bar--met-waarde-en-wisknop',
+  'navigatie-terug-naar-boven-rhs-back-to-top--standaard',
+  'navigatie-footer-rhs-footer--standaard',
+];
+
 test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
   test('bevat noindex meta-tag en zichtbare niet-officiële disclaimer', async ({ page }) => {
     await page.goto('/');
@@ -60,7 +73,13 @@ test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
     await expect(page.locator('.rhs-disclaimer')).toContainText('Geen officiële Rijksoverheid-website');
   });
 
-  for (const storyId of [...BUTTON_STORIES, ...TABLE_STORIES, ...FASE_1A_STORIES, ...FASE_1B_STORIES]) {
+  for (const storyId of [
+    ...BUTTON_STORIES,
+    ...TABLE_STORIES,
+    ...FASE_1A_STORIES,
+    ...FASE_1B_STORIES,
+    ...FASE_2A_STORIES,
+  ]) {
     test(`axe-core WCAG 2.2 AA zonder overtredingen: ${storyId}`, async ({ page }) => {
       await page.goto(`/iframe.html?id=${storyId}&viewMode=story`);
       await page.waitForSelector('#storybook-root > *');
@@ -139,6 +158,8 @@ test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
       { slug: 'rhs-link', storyId: 'basis-link-rhs-link--alle-varianten' },
       { slug: 'rhs-rich-text', storyId: 'basis-tekstblok-rhs-rich-text--belangrijke-inleiding' },
       { slug: 'rhs-notification', storyId: 'inhoud-melding-rhs-notification--alle-typen' },
+      { slug: 'rhs-header', storyId: 'navigatie-header-met-logo-rhs-header--met-ministerie' },
+      { slug: 'rhs-footer', storyId: 'navigatie-footer-rhs-footer--standaard' },
       { slug: 'minimumloon-inhoudspagina', storyId: 'templates-inhoudspagina-minimumloon-fase-1--minimumloon-inhoudspagina' },
     ];
 

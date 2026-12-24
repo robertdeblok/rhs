@@ -37,4 +37,10 @@ export {
   RHS_NOTIFICATION_TYPES,
   type RhsNotificationType,
 } from './components/rhs-notification/rhs-notification.js';
+export { RhsHeader } from './components/rhs-header/rhs-header.js';
+export { RhsNavBar } from './components/rhs-nav-bar/rhs-nav-bar.js';
+export { RhsBreadcrumbs } from './components/rhs-breadcrumbs/rhs-breadcrumbs.js';
+export { RhsSearchBar } from './components/rhs-search-bar/rhs-search-bar.js';
+export { RhsBackToTop } from './components/rhs-back-to-top/rhs-back-to-top.js';
+export { RhsFooter } from './components/rhs-footer/rhs-footer.js';
 export { RHS_ICONS, type RhsIconName } from './utils/icons.js';
