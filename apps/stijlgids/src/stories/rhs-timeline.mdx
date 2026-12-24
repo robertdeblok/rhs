@@ -1,0 +1,65 @@
+import { Meta, Canvas, ArgTypes, Source } from '@storybook/blocks';
+import * as TimelineStories from './rhs-timeline.stories';
+
+<Meta of={TimelineStories} />
+
+# Tijdlijn (`<rhs-timeline>` en `<rhs-timeline-item>`)
+
+Een chronologische tijdlijn met uitklapbare stappen en optionele knop om alle stappen tegelijk te openen of te sluiten.
+
+## Werkend voorbeeld
+
+<Canvas of={TimelineStories.Standaard} />
+
+## Codevoorbeelden
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-timeline title="Belangrijke data" toggle-all>
+  <rhs-timeline-item title="Uiterlijk 12 november" subtitle="Premies bekend" open>
+    <p>Zorgverzekeraars maken de premies bekend.</p>
+  </rhs-timeline-item>
+</rhs-timeline>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsTimeline, RhsTimelineItem } from '@rhs/react';
+
+export function ZorgTijdlijn() {
+  return (
+    <RhsTimeline title="Belangrijke data" toggleAll>
+      <RhsTimelineItem title="Uiterlijk 12 november" subtitle="Premies bekend" open>
+        <p>Zorgverzekeraars maken de premies bekend.</p>
+      </RhsTimelineItem>
+    </RhsTimeline>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={TimelineStories} />
+
+## Varianten en toestanden
+
+Stappen kunnen individueel worden geopend/gesloten via `<details>`/`<summary>` of gezamenlijk met `toggle-all`.
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** bij stappenplannen of deadlines in vaste tijdsvolgorde (zoals overstappen van zorgverzekering).
+- **Niet gebruiken:** voor vragen zonder chronologische volgorde; gebruik dan `<rhs-accordion>`.
+
+## Toegankelijkheid
+
+- Gebouwd op native `<details>` en `<summary>` met volledige toetsenbordbediening (`Enter`/`Spatie`) en zichtbare focusrand.
+- De knop "Alles openen / Alles sluiten" meldt zijn status met `aria-expanded`.
+
+## Herkomst
+
+- Visuele referentie: [Rijksoverheid.nl — Overstappen zorgverzekeraar](https://www.rijksoverheid.nl/onderwerpen/zorgverzekering/vraag-en-antwoord/overstappen-zorgverzekeraar).
+- Status: zelf gebouwd met design tokens uit `packages/tokens` (zie `docs/hergebruik.md`).

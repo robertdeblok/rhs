@@ -5,10 +5,13 @@ import {
   RhsBackToTop,
   RhsBreadcrumbs,
   RhsButton,
+  RhsCard,
+  RhsCardGrid,
   RhsDownload,
   RhsFooter,
   RhsHeader,
   RhsHeading,
+  RhsHero,
   RhsIcon,
   RhsImage,
   RhsLink,
@@ -23,11 +26,16 @@ import {
   RhsRelated,
   RhsRichText,
   RhsSearchBar,
+  RhsSocialLink,
+  RhsSocialLinks,
   RhsTable,
+  RhsTimeline,
+  RhsTimelineItem,
+  RhsVideo,
 } from './index.js';
 
 describe('@rhs/react', () => {
-  it('exporteert alle Fase 0, Fase 1 en Fase 2 React-wrappers', () => {
+  it('exporteert alle Fase 0 t/m Fase 3A React-wrappers', () => {
     expect(RhsButton).toBeDefined();
     expect(RhsTable).toBeDefined();
     expect(RhsIcon).toBeDefined();
@@ -52,5 +60,13 @@ describe('@rhs/react', () => {
     expect(RhsLinkGroups).toBeDefined();
     expect(RhsRelated).toBeDefined();
     expect(RhsPagination).toBeDefined();
+    expect(RhsCard).toBeDefined();
+    expect(RhsCardGrid).toBeDefined();
+    expect(RhsHero).toBeDefined();
+    expect(RhsTimeline).toBeDefined();
+    expect(RhsTimelineItem).toBeDefined();
+    expect(RhsVideo).toBeDefined();
+    expect(RhsSocialLinks).toBeDefined();
+    expect(RhsSocialLink).toBeDefined();
   });
 });

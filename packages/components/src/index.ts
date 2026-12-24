@@ -47,4 +47,14 @@ export { RhsMenu, RhsMenuItem } from './components/rhs-menu/rhs-menu.js';
 export { RhsLinkGroups } from './components/rhs-link-groups/rhs-link-groups.js';
 export { RhsRelated } from './components/rhs-related/rhs-related.js';
 export { RhsPagination } from './components/rhs-pagination/rhs-pagination.js';
+export { RhsCard, type RhsCardVariant } from './components/rhs-card/rhs-card.js';
+export { RhsCardGrid, type RhsCardGridWidth } from './components/rhs-card-grid/rhs-card-grid.js';
+export { RhsHero, type RhsHeroHeight, type RhsHeroBlock } from './components/rhs-hero/rhs-hero.js';
+export { RhsTimeline, RhsTimelineItem } from './components/rhs-timeline/rhs-timeline.js';
+export { RhsVideo } from './components/rhs-video/rhs-video.js';
+export {
+  RhsSocialLinks,
+  RhsSocialLink,
+  type RhsSocialNetwork,
+} from './components/rhs-social-links/rhs-social-links.js';
 export { RHS_ICONS, type RhsIconName } from './utils/icons.js';

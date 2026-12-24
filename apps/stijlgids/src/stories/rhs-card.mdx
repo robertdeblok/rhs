@@ -1,0 +1,68 @@
+import { Meta, Canvas, ArgTypes, Source } from '@storybook/blocks';
+import * as CardStories from './rhs-card.stories';
+
+<Meta of={CardStories} />
+
+# Kaart (`<rhs-card>`)
+
+Een kaart presenteert een uitgelicht onderwerp, nieuwsbericht of fotokaart met optionele afbeelding, datum en link over de hele kaart.
+
+## Werkend voorbeeld
+
+<Canvas of={CardStories.Standaard} />
+
+## Codevoorbeelden
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-card
+  variant="default"
+  href="/onderwerpen/minimumloon"
+  title="Bedragen minimumloon 2027"
+  date="1 januari 2027"
+>
+  <p>Bekijk de wettelijke minimumuurlonen per leeftijd.</p>
+</rhs-card>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsCard } from '@rhs/react';
+
+export function MinimumloonKaart() {
+  return (
+    <RhsCard variant="default" href="/onderwerpen/minimumloon" title="Bedragen minimumloon 2027" date="1 januari 2027">
+      <p>Bekijk de wettelijke minimumuurlonen per leeftijd.</p>
+    </RhsCard>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={CardStories} />
+
+## Varianten en toestanden
+
+<Canvas of={CardStories.Gevuld} />
+<Canvas of={CardStories.Fotokaart} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** voor uitgelichte onderwerpen, nieuwsberichten en fotokaarten binnen een `<rhs-card-grid>`.
+- **Niet gebruiken:** voor eenvoudige opsommingen van links zonder samenvatting of beeld; gebruik dan `<rhs-links-list>`.
+
+## Toegankelijkheid
+
+- De kaart rendert een semantisch `<article>` met een instelbaar kopniveau (`heading-level`).
+- Alleen de titel is een echte `<a>`, zodat schermlezers niet de hele kaarttekst als één link voorlezen; het hele kaartvlak is klikbaar via `::after`.
+- Externe links tonen automatisch een icoon en `(externe website)` voor schermlezers.
+
+## Herkomst
+
+- Visuele referentie: [Rijksoverheid.nl — Home](https://www.rijksoverheid.nl/).
+- Status: zelf gebouwd met design tokens uit `packages/tokens` (zie `docs/hergebruik.md`).

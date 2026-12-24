@@ -72,6 +72,19 @@ const FASE_2B_STORIES = [
   'templates-themaoverzicht-werk-fase-2--themaoverzicht-werk',
 ];
 
+const FASE_3A_STORIES = [
+  'inhoud-kaart-rhs-card--standaard',
+  'inhoud-kaart-rhs-card--gevuld',
+  'inhoud-kaart-rhs-card--fotokaart',
+  'inhoud-kaartenraster-rhs-card-grid--standaard',
+  'inhoud-hero-rhs-hero--toptaken',
+  'inhoud-hero-rhs-hero--attentieblok',
+  'inhoud-tijdlijn-rhs-timeline--standaard',
+  'inhoud-video-rhs-video--standaard',
+  'navigatie-sociale-media-rhs-social-links--standaard',
+  'templates-homepage-fase-3--homepage',
+];
+
 test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
   test('bevat noindex meta-tag en zichtbare niet-officiële disclaimer', async ({ page }) => {
     await page.goto('/');
@@ -91,6 +104,7 @@ test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
     ...FASE_1B_STORIES,
     ...FASE_2A_STORIES,
     ...FASE_2B_STORIES,
+    ...FASE_3A_STORIES,
   ]) {
     test(`axe-core WCAG 2.2 AA zonder overtredingen: ${storyId}`, async ({ page }) => {
       await page.goto(`/iframe.html?id=${storyId}&viewMode=story`);
