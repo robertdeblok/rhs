@@ -19,6 +19,22 @@ const TABLE_STORIES = [
   'inhoud-tabel-rhs-table--zonder-kolomkoppen',
 ];
 
+const FASE_1A_STORIES = [
+  'basis-icoon-rhs-icon--standaard',
+  'basis-icoon-rhs-icon--met-label',
+  'basis-icoon-rhs-icon--alle-iconen',
+  'basis-link-rhs-link--standaard',
+  'basis-link-rhs-link--externe-link',
+  'basis-link-rhs-link--alle-varianten',
+  'basis-kop-rhs-heading--standaard',
+  'basis-kop-rhs-heading--alle-niveaus',
+  'basis-kop-rhs-heading--los-koppelen-niveau-en-opmaak',
+  'basis-tekstblok-rhs-rich-text--standaard',
+  'basis-tekstblok-rhs-rich-text--belangrijke-inleiding',
+  'basis-metadata-rhs-meta-data--standaard',
+  'basis-metadata-rhs-meta-data--nieuwsbericht',
+];
+
 test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
   test('bevat noindex meta-tag en zichtbare niet-officiële disclaimer', async ({ page }) => {
     await page.goto('/');
@@ -31,7 +47,7 @@ test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
     await expect(page.locator('.rhs-disclaimer')).toContainText('Geen officiële Rijksoverheid-website');
   });
 
-  for (const storyId of [...BUTTON_STORIES, ...TABLE_STORIES]) {
+  for (const storyId of [...BUTTON_STORIES, ...TABLE_STORIES, ...FASE_1A_STORIES]) {
     test(`axe-core WCAG 2.2 AA zonder overtredingen: ${storyId}`, async ({ page }) => {
       await page.goto(`/iframe.html?id=${storyId}&viewMode=story`);
       await page.waitForSelector('#storybook-root > *');
@@ -106,6 +122,9 @@ test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
       { slug: 'rhs-button', storyId: 'basis-knop-rhs-button--alle-varianten' },
       { slug: 'rhs-table-minimumloon', storyId: 'inhoud-tabel-rhs-table--minimumloon-2027' },
       { slug: 'rhs-table-breed', storyId: 'inhoud-tabel-rhs-table--brede-tabel-scroll' },
+      { slug: 'rhs-heading', storyId: 'basis-kop-rhs-heading--alle-niveaus' },
+      { slug: 'rhs-link', storyId: 'basis-link-rhs-link--alle-varianten' },
+      { slug: 'rhs-rich-text', storyId: 'basis-tekstblok-rhs-rich-text--belangrijke-inleiding' },
     ];
 
     for (const vp of viewports) {

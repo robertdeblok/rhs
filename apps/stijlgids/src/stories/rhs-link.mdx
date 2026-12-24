@@ -1,0 +1,69 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as LinkStories from './rhs-link.stories';
+
+<Meta of={LinkStories} />
+
+# Link (`<rhs-link>`)
+
+Met `<rhs-link>` plaats je een toegankelijke tekstlink op basis van een native `<a>`, met automatische aanduiding voor externe websites.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={LinkStories.Standaard} />
+<Controls of={LinkStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-link href="https://wetten.overheid.nl" external>
+  Wettenbank op overheid.nl
+</rhs-link>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsLink } from '@rhs/react';
+
+export function ExterneVerwijzing() {
+  return (
+    <RhsLink href="https://wetten.overheid.nl" external>
+      Wettenbank op overheid.nl
+    </RhsLink>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={LinkStories} />
+
+## Varianten en toestanden
+
+Interne link, externe link (met automatisch extern icoon en schermlezertekst) en links met een eigen icoon.
+
+<Canvas of={LinkStories.AlleVarianten} />
+<Canvas of={LinkStories.ExterneLink} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** voor navigatie binnen lopende tekst, lijsten of verwijzingen naar andere pagina's en websites.
+- **Niet gebruiken:** voor formulieracties of primaire startknoppen — gebruik daarvoor `<rhs-button>`.
+
+## Toegankelijkheid
+
+- **Native HTML:** rendert een echt `<a href>`-element dat werkt met toetsenbord (`Tab`, `Enter`) en schermlezers.
+- **Contrast:** gebruikt `--rhs-color-action` (`#01689b`), dat zowel op wit (`#ffffff`) als op lichtgrijs (`#f1f5f9`) ruimschoots voldoet aan WCAG AA (>= 4,5:1).
+- **Externe links (`external`):** voegt automatisch een extern icoon, `rel="noopener noreferrer"` en de verborgen tekst `(externe website)` voor schermlezers toe.
+- **Bezochte links:** blijven herkenbaar via `--rhs-color-visited` (`#884488`).
+
+## Herkomst
+
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).
+- **Onderzochte pakketten:** `@rijkshuisstijl-community/web-components@6.0.6` (`EUPL-1.2`) en `@utrecht/web-component-library-stencil@5.0.0` (`EUPL-1.2`).

@@ -1,0 +1,66 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as IconStories from './rhs-icon.stories';
+
+<Meta of={IconStories} />
+
+# Icoon (`<rhs-icon>`)
+
+Met `<rhs-icon>` plaats je een herkenbaar SVG-icoon dat standaard decoratief is en met `label` een toegankelijke naam krijgt voor schermlezers.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={IconStories.Standaard} />
+<Controls of={IconStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<!-- Decoratief icoon naast tekst -->
+<rhs-icon name="download"></rhs-icon>
+
+<!-- Betekenisdragend icoon met schermlezerlabel -->
+<rhs-icon name="warning" label="Waarschuwing"></rhs-icon>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsIcon } from '@rhs/react';
+
+export function StatusIcoon() {
+  return <RhsIcon name="warning" label="Waarschuwing" />;
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={IconStories} />
+
+## Varianten en toestanden
+
+Overzicht van alle beschikbare iconen in de set en een voorbeeld met toegankelijk label.
+
+<Canvas of={IconStories.AlleIconen} />
+<Canvas of={IconStories.MetLabel} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** om een actie, richting, status of extern doel visueel te ondersteunen naast tekst of in een component zoals `<rhs-button>` en `<rhs-link>`.
+- **Niet gebruiken:** zonder zichtbare tekst of `label` wanneer het icoon zelfstandig informatie overdraagt.
+
+## Toegankelijkheid
+
+- **Decoratief standaard:** wanneer `label` leeg is krijgt de `<svg>` automatisch `aria-hidden="true"` en `focusable="false"`.
+- **Betekenisdragend:** zodra `label` is ingevuld krijgt de `<svg>` `role="img"` en `aria-label`.
+- **Kleurovererving:** het icoon gebruikt `currentColor` en volgt dus automatisch het contrast van de omringende tekst.
+
+## Herkomst
+
+- **Advies:** Zelf gebouwd in Lit met SVG-paden en tokens uit `@rhs/tokens` (zie `docs/hergebruik.md`).
+- **Onderzochte pakketten:** `@rijkshuisstijl-community/web-components@6.0.6` (`EUPL-1.2`, geen los `<rhs-icon>` met dezelfde API) en `@nl-rvo/component-library-css@5.2.1` (`CC0-1.0`).
