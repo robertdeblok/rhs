@@ -98,6 +98,11 @@ export class RhsTextInput extends LitElement {
     }
   `;
 
+  static formAssociated = true;
+
+  private internals: ElementInternals | null =
+    typeof this.attachInternals === 'function' ? this.attachInternals() : null;
+
   private readonly uid = `rhs-text-input-${++nextInputId}`;
 
   /** Zichtbaar label boven het invoerveld. */
@@ -147,9 +152,23 @@ export class RhsTextInput extends LitElement {
     return 'text';
   }
 
+  override updated(): void {
+    this.syncFormInternals();
+  }
+
+  private syncFormInternals(): void {
+    if (!this.internals) return;
+    this.internals.setFormValue(this.value ?? '');
+    const input = this.shadowRoot?.querySelector<HTMLInputElement>('input');
+    if (input) {
+      this.internals.setValidity(input.validity, input.validationMessage, input);
+    }
+  }
+
   private handleInput(event: Event): void {
     const input = event.currentTarget as HTMLInputElement;
     this.value = input.value;
+    this.syncFormInternals();
     this.dispatchEvent(
       new CustomEvent('rhs-input', {
         bubbles: true,
@@ -162,6 +181,7 @@ export class RhsTextInput extends LitElement {
   private handleChange(event: Event): void {
     const input = event.currentTarget as HTMLInputElement;
     this.value = input.value;
+    this.syncFormInternals();
     this.dispatchEvent(
       new CustomEvent('rhs-change', {
         bubbles: true,

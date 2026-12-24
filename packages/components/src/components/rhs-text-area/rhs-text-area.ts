@@ -87,6 +87,11 @@ export class RhsTextArea extends LitElement {
     }
   `;
 
+  static formAssociated = true;
+
+  private internals: ElementInternals | null =
+    typeof this.attachInternals === 'function' ? this.attachInternals() : null;
+
   private readonly uid = `rhs-text-area-${++nextTextAreaId}`;
 
   /** Zichtbaar label boven het tekstvak. */
@@ -133,9 +138,23 @@ export class RhsTextArea extends LitElement {
     return 4;
   }
 
+  override updated(): void {
+    this.syncFormInternals();
+  }
+
+  private syncFormInternals(): void {
+    if (!this.internals) return;
+    this.internals.setFormValue(this.value ?? '');
+    const area = this.shadowRoot?.querySelector<HTMLTextAreaElement>('textarea');
+    if (area) {
+      this.internals.setValidity(area.validity, area.validationMessage, area);
+    }
+  }
+
   private handleInput(event: Event): void {
     const area = event.currentTarget as HTMLTextAreaElement;
     this.value = area.value;
+    this.syncFormInternals();
     this.dispatchEvent(
       new CustomEvent('rhs-input', {
         bubbles: true,
@@ -148,6 +167,7 @@ export class RhsTextArea extends LitElement {
   private handleChange(event: Event): void {
     const area = event.currentTarget as HTMLTextAreaElement;
     this.value = area.value;
+    this.syncFormInternals();
     this.dispatchEvent(
       new CustomEvent('rhs-change', {
         bubbles: true,
