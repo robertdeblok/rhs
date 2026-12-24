@@ -24,6 +24,11 @@ describe('rhs-link-groups', () => {
     const lists = groups.querySelectorAll('rhs-links-list');
     expect(lists[0]?.getAttribute('heading-level')).toBe('3');
     expect(lists[1]?.getAttribute('heading-level')).toBe('3');
+
+    groups.headingLevel = 4;
+    await groups.updateComplete;
+    expect(lists[0]?.getAttribute('heading-level')).toBe('4');
+    expect(lists[1]?.getAttribute('heading-level')).toBe('4');
   });
 
   it('waarschuwt bij ongeldig aantal kolommen en valt terug op 3', async () => {

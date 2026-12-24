@@ -100,7 +100,12 @@ export class RhsLinkGroups extends LitElement {
     const level = this.resolvedHeadingLevel;
 
     for (const child of Array.from(this.children)) {
-      if (child.tagName.toLowerCase() === 'rhs-links-list' && !child.hasAttribute('heading-level')) {
+      if (
+        child.tagName.toLowerCase() === 'rhs-links-list' &&
+        (!child.hasAttribute('heading-level') ||
+          child.hasAttribute('data-rhs-inherited-heading-level'))
+      ) {
+        child.setAttribute('data-rhs-inherited-heading-level', 'true');
         child.setAttribute('heading-level', String(level));
       }
     }
