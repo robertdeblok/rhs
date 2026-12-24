@@ -1,0 +1,59 @@
+import { Meta, Canvas, ArgTypes, Source } from '@storybook/blocks';
+import * as FeedbackStories from './rhs-feedback.stories';
+
+<Meta of={FeedbackStories} />
+
+# Feedbackvraag (`<rhs-feedback>`)
+
+Vraagt bezoekers onderaan een inhoudspagina of de informatie verder helpt, met directe bevestiging en het `rhs-feedback`-event.
+
+## Werkend voorbeeld
+
+<Canvas of={FeedbackStories.Standaard} />
+
+## Codevoorbeelden
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-feedback
+  question="Helpt deze informatie u verder?"
+  yes-label="Ja"
+  no-label="Nee"
+  confirmation="Bedankt voor uw feedback."
+></rhs-feedback>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsFeedback } from '@rhs/react';
+
+export function PaginaFeedback() {
+  return <RhsFeedback onRhsFeedback={(e) => console.log(e.detail.answer)} />;
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={FeedbackStories} />
+
+## Varianten en toestanden
+
+Na een klik op **Ja** of **Nee** verdwijnen de knoppen en verschijnt de bevestigingsmelding in een `role="status"`-regio.
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** onderaan inhoudspagina's en veelgestelde vragen om de bruikbaarheid te meten.
+- **Niet gebruiken:** voor uitgebreide vragen of klachten; verwijs dan naar het contactformulier.
+
+## Toegankelijkheid
+
+- Native `<button type="button">` met zichtbare focusrand en `role="status"` zodat schermlezers de bevestiging direct aankondigen.
+
+## Herkomst
+
+- Visuele referentie: [Rijksoverheid.nl — Bedragen minimumloon 2027](https://www.rijksoverheid.nl/onderwerpen/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027).
+- Status: zelf gebouwd met design tokens uit `packages/tokens` (zie `docs/hergebruik.md`).

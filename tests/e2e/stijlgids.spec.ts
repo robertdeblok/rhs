@@ -85,6 +85,19 @@ const FASE_3A_STORIES = [
   'templates-homepage-fase-3--homepage',
 ];
 
+const FASE_3B_STORIES = [
+  'formulieren-tekstveld-rhs-text-input--standaard',
+  'formulieren-tekstveld-rhs-text-input--met-foutmelding',
+  'formulieren-tekstvak-rhs-text-area--standaard',
+  'formulieren-tekstvak-rhs-text-area--met-foutmelding',
+  'formulieren-keuzerondjes-rhs-radio-group--standaard',
+  'formulieren-keuzerondjes-rhs-radio-group--met-foutmelding',
+  'formulieren-aankruisvakken-rhs-checkbox-group--standaard',
+  'formulieren-aankruisvakken-rhs-checkbox-group--met-foutmelding',
+  'formulieren-feedbackvraag-rhs-feedback--standaard',
+  'templates-contactformulier-fase-3--contactformulier',
+];
+
 test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
   test('bevat noindex meta-tag en zichtbare niet-officiële disclaimer', async ({ page }) => {
     await page.goto('/');
@@ -105,6 +118,7 @@ test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
     ...FASE_2A_STORIES,
     ...FASE_2B_STORIES,
     ...FASE_3A_STORIES,
+    ...FASE_3B_STORIES,
   ]) {
     test(`axe-core WCAG 2.2 AA zonder overtredingen: ${storyId}`, async ({ page }) => {
       await page.goto(`/iframe.html?id=${storyId}&viewMode=story`);

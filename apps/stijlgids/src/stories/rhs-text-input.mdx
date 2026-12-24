@@ -1,0 +1,62 @@
+import { Meta, Canvas, ArgTypes, Source } from '@storybook/blocks';
+import * as TextInputStories from './rhs-text-input.stories';
+
+<Meta of={TextInputStories} />
+
+# Tekstveld (`<rhs-text-input>`)
+
+Een enkelregelig tekstveld met gekoppeld label, optionele hulptekst en toegankelijke foutmelding.
+
+## Werkend voorbeeld
+
+<Canvas of={TextInputStories.Standaard} />
+
+## Codevoorbeelden
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-text-input
+  label="E-mailadres"
+  name="email"
+  type="email"
+  autocomplete="email"
+  help-text="We gebruiken uw e-mailadres alleen voor het antwoord."
+  required
+></rhs-text-input>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsTextInput } from '@rhs/react';
+
+export function EmailVeld() {
+  return <RhsTextInput label="E-mailadres" name="email" type="email" autocomplete="email" required />;
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={TextInputStories} />
+
+## Varianten en toestanden
+
+<Canvas of={TextInputStories.MetFoutmelding} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** voor korte invoer op één regel zoals naam, e-mailadres of telefoonnummer.
+- **Niet gebruiken:** voor langere berichten of vragen; gebruik dan `<rhs-text-area>`.
+
+## Toegankelijkheid
+
+- Native `<label for>` is gekoppeld aan `<input id>`.
+- Hulptekst en foutmelding worden automatisch gekoppeld via `aria-describedby`; bij een fout krijgt het veld `aria-invalid="true"` en de melding `role="alert"`.
+
+## Herkomst
+
+- Visuele referentie: [Rijksoverheid.nl — Contactformulier](https://www.rijksoverheid.nl/contact/contactformulier).
+- Status: zelf gebouwd met design tokens uit `packages/tokens` (zie `docs/hergebruik.md`).
