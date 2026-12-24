@@ -12,17 +12,22 @@ import {
   RhsIcon,
   RhsImage,
   RhsLink,
+  RhsLinkGroups,
   RhsLinksList,
+  RhsMenu,
+  RhsMenuItem,
   RhsMetaData,
   RhsNavBar,
   RhsNotification,
+  RhsPagination,
+  RhsRelated,
   RhsRichText,
   RhsSearchBar,
   RhsTable,
 } from './index.js';
 
 describe('@rhs/react', () => {
-  it('exporteert alle Fase 0, Fase 1 en Fase 2A React-wrappers', () => {
+  it('exporteert alle Fase 0, Fase 1 en Fase 2 React-wrappers', () => {
     expect(RhsButton).toBeDefined();
     expect(RhsTable).toBeDefined();
     expect(RhsIcon).toBeDefined();
@@ -42,5 +47,10 @@ describe('@rhs/react', () => {
     expect(RhsSearchBar).toBeDefined();
     expect(RhsBackToTop).toBeDefined();
     expect(RhsFooter).toBeDefined();
+    expect(RhsMenu).toBeDefined();
+    expect(RhsMenuItem).toBeDefined();
+    expect(RhsLinkGroups).toBeDefined();
+    expect(RhsRelated).toBeDefined();
+    expect(RhsPagination).toBeDefined();
   });
 });

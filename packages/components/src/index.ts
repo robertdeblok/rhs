@@ -43,4 +43,8 @@ export { RhsBreadcrumbs } from './components/rhs-breadcrumbs/rhs-breadcrumbs.js'
 export { RhsSearchBar } from './components/rhs-search-bar/rhs-search-bar.js';
 export { RhsBackToTop } from './components/rhs-back-to-top/rhs-back-to-top.js';
 export { RhsFooter } from './components/rhs-footer/rhs-footer.js';
+export { RhsMenu, RhsMenuItem } from './components/rhs-menu/rhs-menu.js';
+export { RhsLinkGroups } from './components/rhs-link-groups/rhs-link-groups.js';
+export { RhsRelated } from './components/rhs-related/rhs-related.js';
+export { RhsPagination } from './components/rhs-pagination/rhs-pagination.js';
 export { RHS_ICONS, type RhsIconName } from './utils/icons.js';

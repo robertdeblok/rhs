@@ -1,0 +1,75 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as RelatedStories from './rhs-related.stories';
+
+<Meta of={RelatedStories} />
+
+# Zie ook (`<rhs-related>`)
+
+Met `<rhs-related>` toon je verwante verwijzingen in een herkenbaar `<aside>`-blok met kop en subtiele achtergrond.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={RelatedStories.Standaard} />
+<Controls of={RelatedStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-related heading="Zie ook" heading-level="2">
+  <rhs-links-list>
+    <ul>
+      <li><a href="/onderwerpen/minimumloon">Minimumloon</a></li>
+      <li><a href="/onderwerpen/vakantiedagen-en-vakantiegeld">Vakantiegeld</a></li>
+    </ul>
+  </rhs-links-list>
+</rhs-related>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsRelated, RhsLinksList } from '@rhs/react';
+
+export function ZieOokBlok() {
+  return (
+    <RhsRelated heading="Zie ook" headingLevel={2}>
+      <RhsLinksList>
+        <ul>
+          <li><a href="/onderwerpen/minimumloon">Minimumloon</a></li>
+        </ul>
+      </RhsLinksList>
+    </RhsRelated>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={RelatedStories} />
+
+## Varianten en toestanden
+
+Standaardweergave met instelbaar kopniveau (`heading-level` 2 t/m 6).
+
+<Canvas of={RelatedStories.Standaard} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** onderaan of naast inhouds- en nieuwspagina's voor aanvullende links ("Zie ook").
+- **Niet gebruiken:** voor hoofdnavigatie (`<rhs-nav-bar>` of `<rhs-menu>`).
+
+## Toegankelijkheid
+
+- **Landmark:** gebruikt een native `<aside>` met `aria-labelledby` gekoppeld aan de kop.
+- **Contrast:** links gebruiken actieblauw (`--rhs-color-action`) met contrast > 4,5:1 op `--rhs-color-surface-subtle`.
+
+## Herkomst
+
+- **Visuele referentie:** [Rijksoverheid.nl — Nieuws- en inhoudspagina's](https://www.rijksoverheid.nl/)
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).

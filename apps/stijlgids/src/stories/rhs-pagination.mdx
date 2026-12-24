@@ -1,0 +1,76 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as PaginationStories from './rhs-pagination.stories';
+
+<Meta of={PaginationStories} />
+
+# Paginering (`<rhs-pagination>`)
+
+Met `<rhs-pagination>` blader je door zoekresultaten en lange lijsten via `Vorige`, paginanummers (met beknopte weergave bij veel pagina's) en `Volgende`.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={PaginationStories.Standaard} />
+<Controls of={PaginationStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-pagination
+  current="3"
+  total="12"
+  label="Paginering zoekresultaten"
+  href-template="?page={page}"
+></rhs-pagination>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsPagination } from '@rhs/react';
+
+export function ResultatenPaginering() {
+  return (
+    <RhsPagination
+      current={3}
+      total={12}
+      hrefTemplate="?page={page}"
+      onRhsPageChange={(event) => {
+        event.preventDefault();
+        console.log('Pagina:', event.detail.page);
+      }}
+    />
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={PaginationStories} />
+
+## Varianten en toestanden
+
+Eerste pagina (zonder `Vorige`-knop) bij een korte reeks.
+
+<Canvas of={PaginationStories.EerstePagina} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** onder zoekresultaten, nieuws- of documentoverzichten met meerdere pagina's.
+- **Niet gebruiken:** voor stappen in een formulier of voor navigatie tussen secties binnen één pagina.
+
+## Toegankelijkheid
+
+- **Landmark en lijst:** native `<nav aria-label="...">` met `<ol role="list">`, `rel="prev"`, `rel="next"` en `aria-current="page"` op de huidige pagina.
+- **Doelgrootte:** elke paginalink is minimaal `40x40px` (`--rhs-size-button-height-sm`) en breekt netjes af bij `320px`.
+- **Events:** vuurt annuleerbaar `rhs-page-change` event af zodat SPA's client-side kunnen navigeren terwijl normale `href`-links blijven werken.
+
+## Herkomst
+
+- **Visuele referentie:** [Rijksoverheid.nl — Nieuws en zoeken](https://www.rijksoverheid.nl/actueel/nieuws)
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).

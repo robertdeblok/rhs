@@ -13,10 +13,15 @@ import {
   RhsIcon as RhsIconElement,
   RhsImage as RhsImageElement,
   RhsLink as RhsLinkElement,
+  RhsLinkGroups as RhsLinkGroupsElement,
   RhsLinksList as RhsLinksListElement,
+  RhsMenu as RhsMenuElement,
+  RhsMenuItem as RhsMenuItemElement,
   RhsMetaData as RhsMetaDataElement,
   RhsNavBar as RhsNavBarElement,
   RhsNotification as RhsNotificationElement,
+  RhsPagination as RhsPaginationElement,
+  RhsRelated as RhsRelatedElement,
   RhsRichText as RhsRichTextElement,
   RhsSearchBar as RhsSearchBarElement,
   RhsTable as RhsTableElement,
@@ -144,6 +149,39 @@ export const RhsFooter = createComponent({
   tagName: 'rhs-footer',
   elementClass: RhsFooterElement,
   react: React,
+});
+
+export const RhsMenu = createComponent({
+  tagName: 'rhs-menu',
+  elementClass: RhsMenuElement,
+  react: React,
+});
+
+export const RhsMenuItem = createComponent({
+  tagName: 'rhs-menu-item',
+  elementClass: RhsMenuItemElement,
+  react: React,
+});
+
+export const RhsLinkGroups = createComponent({
+  tagName: 'rhs-link-groups',
+  elementClass: RhsLinkGroupsElement,
+  react: React,
+});
+
+export const RhsRelated = createComponent({
+  tagName: 'rhs-related',
+  elementClass: RhsRelatedElement,
+  react: React,
+});
+
+export const RhsPagination = createComponent({
+  tagName: 'rhs-pagination',
+  elementClass: RhsPaginationElement,
+  react: React,
+  events: {
+    onRhsPageChange: 'rhs-page-change' as EventName<CustomEvent<{ page: number }>>,
+  },
 });
 
 export type {
