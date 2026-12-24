@@ -1,0 +1,68 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as HeadingStories from './rhs-heading.stories';
+
+<Meta of={HeadingStories} />
+
+# Kop (`<rhs-heading>`)
+
+Met `<rhs-heading>` render je een echte semantische kop (`<h1>` t/m `<h6>`) volgens de Rijksoverheid.nl-typografie, met optioneel een afwijkende visuele grootte via `appearance`.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={HeadingStories.Standaard} />
+<Controls of={HeadingStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-heading level="1">Bedragen minimumloon 2027</rhs-heading>
+<rhs-heading level="2" appearance="3">Minimumuurloon per leeftijd</rhs-heading>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsHeading } from '@rhs/react';
+
+export function PaginaKoppen() {
+  return (
+    <>
+      <RhsHeading level={1}>Bedragen minimumloon 2027</RhsHeading>
+      <RhsHeading level={2} appearance="3">Minimumuurloon per leeftijd</RhsHeading>
+    </>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={HeadingStories} />
+
+## Varianten en toestanden
+
+Alle zes kopniveaus van paginatitel (`h1`, 40/45 px) tot detailkop (`h6`, 16/22 px), plus een voorbeeld waarbij semantisch niveau en visuele grootte zijn losgekoppeld.
+
+<Canvas of={HeadingStories.AlleNiveaus} />
+<Canvas of={HeadingStories.LosKoppelenNiveauEnOpmaak} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** voor alle paginatitels, sectiekoppen en subkoppen zodat de koppenstructuur klopt en visueel consistent blijft.
+- **Niet gebruiken:** om gewone tekst vet te maken; sla geen kopniveaus over (`h1` → `h2` → `h3`), maar gebruik `appearance` als een lager visueel formaat gewenst is.
+
+## Toegankelijkheid
+
+- **Native HTML:** rendert exact één `<h1>`, `<h2>`, `<h3>`, `<h4>`, `<h5>` of `<h6>` afhankelijk van `level`.
+- **Logische hiërarchie:** schermlezergebruikers navigeren op kopniveau; met `appearance` blijft de semantiek intact terwijl het ontwerp kan variëren.
+- **Foutafhandeling:** ongeldige waarden voor `level` of `appearance` vallen terug op niveau `2` en tonen een ontwikkelwaarschuwing.
+
+## Herkomst
+
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).
+- **Onderzochte pakketten:** `@rijkshuisstijl-community/web-components@6.0.6` (`EUPL-1.2`) en `@utrecht/web-component-library-stencil@5.0.0` (`EUPL-1.2`).

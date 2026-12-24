@@ -1,0 +1,68 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as RichTextStories from './rhs-rich-text.stories';
+
+<Meta of={RichTextStories} />
+
+# Tekstblok (`<rhs-rich-text>`)
+
+Met `<rhs-rich-text>` geef je lopende HTML-inhoud (alinea's, lijsten en links) de leesbare regellengte, tekstgrootte en nadrukstijl van Rijksoverheid.nl.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={RichTextStories.Standaard} />
+<Controls of={RichTextStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-rich-text size="large" variant="important">
+  <p>Vanaf 1 januari 2027 geldt het nieuwe wettelijk minimumuurloon.</p>
+</rhs-rich-text>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsRichText } from '@rhs/react';
+
+export function Inleiding() {
+  return (
+    <RhsRichText size="large" variant="important">
+      <p>Vanaf 1 januari 2027 geldt het nieuwe wettelijk minimumuurloon.</p>
+    </RhsRichText>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={RichTextStories} />
+
+## Varianten en toestanden
+
+Standaard tekstblok, uitgelichte belangrijke inleiding (`size="large" variant="important"`) en compact tekstblok (`size="small"`).
+
+<Canvas of={RichTextStories.BelangrijkeInleiding} />
+<Canvas of={RichTextStories.KleinTekstblok} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** rond lopende redactionele inhoud met `<p>`, `<ul>`, `<ol>` en `<a>`, of als inleiding boven een inhoudspagina.
+- **Niet gebruiken:** voor status- of foutmeldingen (gebruik daarvoor `<rhs-notification>`) of losse knoppen.
+
+## Toegankelijkheid
+
+- **Leesbaar zonder JavaScript:** het component gebruikt de Light DOM en verplaatst geen kind-elementen; alle native HTML blijft direct in het document staan.
+- **Optimale leesbreedte:** begrensd op `--rhs-size-content-narrow` (`768px`) zodat regels niet te lang worden.
+- **Links en contrast:** links binnen het tekstblok gebruiken `--rhs-color-action` (`#01689b`) met onderstreping en duidelijke focusrand.
+
+## Herkomst
+
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).
+- **Onderzochte pakketten:** `@rijkshuisstijl-community/components-css@19.0.0` (`EUPL-1.2`) en `@nl-rvo/component-library-css@5.2.1` (`CC0-1.0`).

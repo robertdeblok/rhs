@@ -1,0 +1,73 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as MetaDataStories from './rhs-meta-data.stories';
+
+<Meta of={MetaDataStories} />
+
+# Metadata (`<rhs-meta-data>`)
+
+Met `<rhs-meta-data>` toon je in één rustige regel het type, de datum, het bestandsformaat en de bestandsgrootte van een bericht of document.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={MetaDataStories.Standaard} />
+<Controls of={MetaDataStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-meta-data
+  type="Publicatie"
+  date="23 december 2026"
+  format="PDF"
+  size="240 kB"
+></rhs-meta-data>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsMetaData } from '@rhs/react';
+
+export function DocumentMeta() {
+  return (
+    <RhsMetaData
+      type="Publicatie"
+      date="23 december 2026"
+      format="PDF"
+      size="240 kB"
+    />
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={MetaDataStories} />
+
+## Varianten en toestanden
+
+Volledige document-metadata (type, datum, formaat, grootte) en een kortere regel voor nieuwsberichten.
+
+<Canvas of={MetaDataStories.Nieuwsbericht} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** direct onder een titel of in een lijst met nieuwsberichten, kamerstukken en downloads.
+- **Niet gebruiken:** voor lange omschrijvingen of meerdere alinea's — gebruik daarvoor `<rhs-rich-text>`.
+
+## Toegankelijkheid
+
+- **Semantische lijst:** rendert een `<ul>` met een `<time>`-element voor de datum; lege attributen worden niet als lege lijstitems gerenderd.
+- **Scheidingstekens:** de verticale streep (`|`) wordt via CSS toegevoegd zodat schermlezers geen overbodige leestekens voorlezen.
+- **Contrast:** gebruikt `--rhs-color-text` en `--rhs-color-text-muted` met voldoende contrast op wit en lichtgrijs.
+
+## Herkomst
+
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).
+- **Onderzochte pakketten:** `@rijkshuisstijl-community/web-components@6.0.6` (`EUPL-1.2`, geen los metadata-component) en `@nl-rvo/component-library-css@5.2.1` (`CC0-1.0`).
