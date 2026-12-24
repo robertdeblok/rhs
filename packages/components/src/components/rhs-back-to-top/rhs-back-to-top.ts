@@ -63,14 +63,25 @@ export class RhsBackToTop extends LitElement {
     if (!raw.startsWith('#')) {
       warnDev(
         'rhs-back-to-top',
-        `Ongeldige waarde "${this.target}" voor attribuut "target". Gebruik een anker met "#", bijv. "#top".`
+        `Ongeldige waarde "${this.target}" voor attribuut "target". Gebruik een anker met "#", bijv. "#top". Valt terug op "#top".`
       );
-      return `#${raw}`;
+      return '#top';
     }
     return raw;
   }
 
   private handleClick(event: MouseEvent): void {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
     const targetId = this.safeTarget.slice(1);
     const targetEl = targetId ? document.getElementById(targetId) : null;
     if (!targetEl) return;

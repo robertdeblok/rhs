@@ -146,9 +146,9 @@ export class RhsHeader extends LitElement {
     if (!raw.startsWith('#')) {
       warnDev(
         'rhs-header',
-        `Ongeldige waarde "${this.skipTarget}" voor attribuut "skip-target". Gebruik een anker met "#", bijv. "#main-content".`
+        `Ongeldige waarde "${this.skipTarget}" voor attribuut "skip-target". Gebruik een anker met "#", bijv. "#main-content". Valt terug op "#main-content".`
       );
-      return `#${raw}`;
+      return '#main-content';
     }
     return raw;
   }

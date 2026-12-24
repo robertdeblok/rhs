@@ -27,10 +27,10 @@ describe('rhs-header', () => {
     expect(el.shadowRoot?.textContent).toContain('Ministerie van Sociale Zaken en Werkgelegenheid');
   });
 
-  it('waarschuwt bij een ongeldige skip-target zonder # en normaliseert deze', async () => {
+  it('waarschuwt bij een ongeldige skip-target zonder # en valt terug op #main-content', async () => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const el = document.createElement('rhs-header') as RhsHeader;
-    el.skipTarget = 'main-content';
+    el.skipTarget = 'inhoud';
     document.body.appendChild(el);
     await el.updateComplete;
 
