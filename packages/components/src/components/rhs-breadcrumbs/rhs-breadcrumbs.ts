@@ -1,5 +1,6 @@
 import { LitElement, css, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
+import { warnDev } from '../../utils/warn.js';
 
 const STYLE_TAG_ID = 'rhs-breadcrumbs-styles';
 
@@ -22,17 +23,8 @@ const LIGHT_DOM_CSS = `
   }
 
   rhs-breadcrumbs li + li::before {
-    content: '›';
+    content: '›' / '';
     color: var(--rhs-color-text-muted);
-  }
-
-  rhs-breadcrumbs > a + a::before,
-  rhs-breadcrumbs > a + span::before,
-  rhs-breadcrumbs > span + a::before,
-  rhs-breadcrumbs > span + span::before {
-    content: '›';
-    color: var(--rhs-color-text-muted);
-    margin-right: var(--rhs-space-sm);
   }
 
   rhs-breadcrumbs a {
@@ -115,11 +107,21 @@ export class RhsBreadcrumbs extends LitElement {
 
   private syncBreadcrumbs(): void {
     const list = this.querySelector<HTMLOListElement | HTMLUListElement>('ol, ul');
-    if (list && !list.hasAttribute('role')) {
+    if (!list) {
+      if (this.children.length > 0) {
+        warnDev(
+          'rhs-breadcrumbs',
+          'Plaats kruimels in een native <ol> met <li>-elementen voor volledige lijstsemantiek.'
+        );
+      }
+      return;
+    }
+
+    if (!list.hasAttribute('role')) {
       list.setAttribute('role', 'list');
     }
 
-    const items = list ? Array.from(list.children) : Array.from(this.children);
+    const items = Array.from(list.children);
     const lastItem = items[items.length - 1] as HTMLElement | undefined;
     if (lastItem) {
       const isLink = lastItem.tagName.toLowerCase() === 'a' || Boolean(lastItem.querySelector('a[href]'));

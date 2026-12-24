@@ -32,11 +32,16 @@ type Story = StoryObj<RhsBreadcrumbsArgs>;
 export const Standaard: Story = {};
 
 export const DirecteItems: Story = {
+  args: {
+    label: 'Navigatiepad',
+  },
   render: (args) => html`
     <rhs-breadcrumbs label=${args.label}>
-      <a href="#home">Home</a>
-      <a href="#werk">Werk</a>
-      <span>Bedragen minimumloon 2027</span>
+      <ol>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#werk">Werk</a></li>
+        <li><span>Bedragen minimumloon 2027</span></li>
+      </ol>
     </rhs-breadcrumbs>
   `,
 };

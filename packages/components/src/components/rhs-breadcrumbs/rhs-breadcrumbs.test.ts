@@ -1,10 +1,11 @@
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import './rhs-breadcrumbs.js';
 import type { RhsBreadcrumbs } from './rhs-breadcrumbs.js';
 
 describe('rhs-breadcrumbs', () => {
   afterEach(() => {
     document.body.innerHTML = '';
+    vi.restoreAllMocks();
   });
 
   it('rendert een <nav> in Shadow DOM zonder Light DOM-kinderen te verplaatsen', async () => {
@@ -25,13 +26,14 @@ describe('rhs-breadcrumbs', () => {
     expect(items[2]?.getAttribute('aria-current')).toBe('page');
   });
 
-  it('ondersteunt directe <a>/<span>-kinderen en standaardlabel Kruimelpad', async () => {
+  it('waarschuwt wanneer kruimels zonder <ol> worden aangeleverd', async () => {
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const el = document.createElement('rhs-breadcrumbs') as RhsBreadcrumbs;
     el.innerHTML = '<a href="#home">Home</a><span>Thema Werk</span>';
     document.body.appendChild(el);
     await el.updateComplete;
 
     expect(el.shadowRoot?.querySelector('nav')?.getAttribute('aria-label')).toBe('Kruimelpad');
-    expect(el.querySelector('span')?.getAttribute('aria-current')).toBe('page');
+    expect(warnSpy).toHaveBeenCalled();
   });
 });
