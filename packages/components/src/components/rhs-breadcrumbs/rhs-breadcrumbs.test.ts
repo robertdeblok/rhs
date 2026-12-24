@@ -7,31 +7,31 @@ describe('rhs-breadcrumbs', () => {
     document.body.innerHTML = '';
   });
 
-  it('wikkelt directe links en huidige pagina in <nav> en <ol> met aria-current', async () => {
+  it('rendert een <nav> in Shadow DOM zonder Light DOM-kinderen te verplaatsen', async () => {
     const el = document.createElement('rhs-breadcrumbs') as RhsBreadcrumbs;
     el.label = 'Navigatiepad';
-    el.innerHTML = '<a href="#home">Home</a><a href="#werk">Werk</a><span>Minimumloon</span>';
+    el.innerHTML =
+      '<ol><li><a href="#home">Home</a></li><li><a href="#werk">Werk</a></li><li><span>Minimumloon</span></li></ol>';
     document.body.appendChild(el);
     await el.updateComplete;
 
-    const nav = el.querySelector('nav');
+    const nav = el.shadowRoot?.querySelector('nav');
     const ol = el.querySelector('ol');
     const items = el.querySelectorAll('li');
     expect(nav?.getAttribute('aria-label')).toBe('Navigatiepad');
+    expect(ol?.parentElement).toBe(el);
     expect(ol?.getAttribute('role')).toBe('list');
     expect(items.length).toBe(3);
     expect(items[2]?.getAttribute('aria-current')).toBe('page');
   });
 
-  it('behoudt een aangeleverde <ol> en gebruikt standaardlabel Kruimelpad', async () => {
+  it('ondersteunt directe <a>/<span>-kinderen en standaardlabel Kruimelpad', async () => {
     const el = document.createElement('rhs-breadcrumbs') as RhsBreadcrumbs;
-    el.innerHTML =
-      '<ol><li><a href="#home">Home</a></li><li><span>Thema Werk</span></li></ol>';
+    el.innerHTML = '<a href="#home">Home</a><span>Thema Werk</span>';
     document.body.appendChild(el);
     await el.updateComplete;
 
-    expect(el.querySelector('nav')?.getAttribute('aria-label')).toBe('Kruimelpad');
-    expect(el.querySelectorAll('ol').length).toBe(1);
-    expect(el.querySelectorAll('li')[1]?.getAttribute('aria-current')).toBe('page');
+    expect(el.shadowRoot?.querySelector('nav')?.getAttribute('aria-label')).toBe('Kruimelpad');
+    expect(el.querySelector('span')?.getAttribute('aria-current')).toBe('page');
   });
 });
