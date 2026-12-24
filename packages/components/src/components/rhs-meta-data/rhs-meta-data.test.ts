@@ -16,9 +16,13 @@ describe('rhs-meta-data', () => {
     document.body.appendChild(el);
     await el.updateComplete;
 
+    const list = el.shadowRoot?.querySelector('ul');
     const items = el.shadowRoot?.querySelectorAll('li');
+    const time = el.shadowRoot?.querySelector('time');
+    expect(list?.getAttribute('role')).toBe('list');
     expect(items?.length).toBe(4);
-    expect(el.shadowRoot?.querySelector('time')?.textContent).toBe('23 december 2026');
+    expect(time?.textContent).toBe('23 december 2026');
+    expect(time?.getAttribute('datetime')).toBe('2026-12-23');
   });
 
   it('rendert niets als alle velden leeg zijn', async () => {

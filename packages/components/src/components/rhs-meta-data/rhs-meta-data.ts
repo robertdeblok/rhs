@@ -1,6 +1,38 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 
+const DUTCH_MONTHS: Record<string, string> = {
+  januari: '01',
+  februari: '02',
+  maart: '03',
+  april: '04',
+  mei: '05',
+  juni: '06',
+  juli: '07',
+  augustus: '08',
+  september: '09',
+  oktober: '10',
+  november: '11',
+  december: '12',
+};
+
+function toIsoDate(value: string): string | null {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return value;
+  }
+  const dutchMatch = value.toLowerCase().match(/^(\d{1,2})\s+([a-z]+)\s+(\d{4})$/);
+  if (dutchMatch) {
+    const [, day, monthName, year] = dutchMatch;
+    const month = Object.prototype.hasOwnProperty.call(DUTCH_MONTHS, monthName)
+      ? DUTCH_MONTHS[monthName]
+      : undefined;
+    if (month) {
+      return `${year}-${month}-${day.padStart(2, '0')}`;
+    }
+  }
+  return null;
+}
+
 /**
  * Metadata-regel voor nieuwsberichten, publicaties en documenten (type, datum, bestandsformaat en grootte).
  *
@@ -84,13 +116,17 @@ export class RhsMetaData extends LitElement {
       return nothing;
     }
 
+    const isoDate = cleanDate ? toIsoDate(cleanDate) : null;
+
     return html`
-      <ul part="list" class="rhs-meta-data">
+      <ul part="list" role="list" class="rhs-meta-data">
         ${cleanType
           ? html`<li class="rhs-meta-data__item rhs-meta-data__type">${cleanType}</li>`
           : nothing}
         ${cleanDate
-          ? html`<li class="rhs-meta-data__item"><time>${cleanDate}</time></li>`
+          ? html`<li class="rhs-meta-data__item">
+              ${isoDate ? html`<time datetime=${isoDate}>${cleanDate}</time>` : cleanDate}
+            </li>`
           : nothing}
         ${cleanFormat
           ? html`<li class="rhs-meta-data__item">${cleanFormat}</li>`
