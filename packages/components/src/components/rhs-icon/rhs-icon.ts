@@ -1,4 +1,4 @@
-import { LitElement, css, html, nothing } from 'lit';
+import { LitElement, css, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { isKnownIcon, renderLabeledIconSvg, RHS_ICONS } from '../../utils/icons.js';
 import { warnDev } from '../../utils/warn.js';
@@ -59,7 +59,7 @@ export class RhsIcon extends LitElement {
       return nothing;
     }
     const cleanLabel = (this.label ?? '').trim();
-    return html`<span part="icon">${renderLabeledIconSvg(iconName, cleanLabel, 'rhs-icon__svg')}</span>`;
+    return renderLabeledIconSvg(iconName, cleanLabel, 'rhs-icon__svg');
   }
 }
 

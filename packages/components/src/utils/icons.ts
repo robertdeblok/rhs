@@ -35,7 +35,7 @@ const ICON_PATHS: Record<RhsIconName, TemplateResult> = {
 };
 
 export function isKnownIcon(name: string): name is RhsIconName {
-  return name in ICON_PATHS;
+  return Object.prototype.hasOwnProperty.call(ICON_PATHS, name);
 }
 
 export function renderIconSvg(name: RhsIconName, className = 'rhs-button__icon'): TemplateResult {
@@ -48,7 +48,7 @@ export function renderLabeledIconSvg(
   className = 'rhs-icon__svg'
 ): TemplateResult {
   if (label) {
-    return svg`<svg class=${className} viewBox="0 0 24 24" role="img" aria-label=${label} focusable="false">${ICON_PATHS[name]}</svg>`;
+    return svg`<svg part="icon" class=${className} viewBox="0 0 24 24" role="img" aria-label=${label} focusable="false">${ICON_PATHS[name]}</svg>`;
   }
-  return svg`<svg class=${className} viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON_PATHS[name]}</svg>`;
+  return svg`<svg part="icon" class=${className} viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON_PATHS[name]}</svg>`;
 }

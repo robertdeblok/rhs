@@ -18,6 +18,7 @@ describe('rhs-icon', () => {
 
     const svg = el.shadowRoot?.querySelector('svg');
     expect(svg).not.toBeNull();
+    expect(svg?.getAttribute('part')).toBe('icon');
     expect(svg?.getAttribute('aria-hidden')).toBe('true');
     expect(svg?.getAttribute('role')).toBeNull();
   });
@@ -35,10 +36,10 @@ describe('rhs-icon', () => {
     expect(svg?.getAttribute('aria-hidden')).toBeNull();
   });
 
-  it('waarschuwt bij een onbekende icoonnaam en rendert geen SVG', async () => {
+  it('waarschuwt bij een onbekende icoonnaam (inclusief Object.prototype-sleutels) en rendert geen SVG', async () => {
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const el = document.createElement('rhs-icon') as RhsIcon;
-    el.setAttribute('name', 'bestaat-niet');
+    el.setAttribute('name', 'constructor');
     document.body.appendChild(el);
     await el.updateComplete;
 
