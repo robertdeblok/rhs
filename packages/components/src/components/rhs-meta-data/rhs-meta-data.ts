@@ -17,7 +17,7 @@ const DUTCH_MONTHS: Record<string, string> = {
 };
 
 function toIsoDate(value: string): string | null {
-  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+  if (/^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/.test(value)) {
     return value;
   }
   const dutchMatch = value.toLowerCase().match(/^(\d{1,2})\s+([a-z]+)\s+(\d{4})$/);
