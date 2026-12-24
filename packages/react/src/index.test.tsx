@@ -7,7 +7,9 @@ import {
   RhsButton,
   RhsCard,
   RhsCardGrid,
+  RhsCheckboxGroup,
   RhsDownload,
+  RhsFeedback,
   RhsFooter,
   RhsHeader,
   RhsHeading,
@@ -23,19 +25,22 @@ import {
   RhsNavBar,
   RhsNotification,
   RhsPagination,
+  RhsRadioGroup,
   RhsRelated,
   RhsRichText,
   RhsSearchBar,
   RhsSocialLink,
   RhsSocialLinks,
   RhsTable,
+  RhsTextArea,
+  RhsTextInput,
   RhsTimeline,
   RhsTimelineItem,
   RhsVideo,
 } from './index.js';
 
 describe('@rhs/react', () => {
-  it('exporteert alle Fase 0 t/m Fase 3A React-wrappers', () => {
+  it('exporteert alle 36 component-wrappers', () => {
     expect(RhsButton).toBeDefined();
     expect(RhsTable).toBeDefined();
     expect(RhsIcon).toBeDefined();
@@ -68,5 +73,10 @@ describe('@rhs/react', () => {
     expect(RhsVideo).toBeDefined();
     expect(RhsSocialLinks).toBeDefined();
     expect(RhsSocialLink).toBeDefined();
+    expect(RhsTextInput).toBeDefined();
+    expect(RhsTextArea).toBeDefined();
+    expect(RhsRadioGroup).toBeDefined();
+    expect(RhsCheckboxGroup).toBeDefined();
+    expect(RhsFeedback).toBeDefined();
   });
 });
