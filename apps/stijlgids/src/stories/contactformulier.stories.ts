@@ -86,10 +86,32 @@ export const Contactformulier: Story = {
             required
           ></rhs-text-input>
 
-          <rhs-radio-group legend="Hoe wilt u antwoord ontvangen?" name="kanaal" value="email" required>
+          <rhs-radio-group
+            legend="Hoe wilt u antwoord ontvangen?"
+            name="kanaal"
+            value="email"
+            required
+            @rhs-change=${(e: CustomEvent<{ value: string }>) => {
+              const form = (e.currentTarget as HTMLElement).closest('form');
+              const email = form?.querySelector<HTMLElement>('rhs-text-input[name="email"]');
+              const tel = form?.querySelector<HTMLElement>('rhs-text-input[name="telefoon"]');
+              if (!email || !tel) return;
+              const isPhone = e.detail.value === 'telefoon';
+              email.toggleAttribute('required', !isPhone);
+              tel.toggleAttribute('required', isPhone);
+            }}
+          >
             <label><input type="radio" value="email" /> Per e-mail</label>
             <label><input type="radio" value="telefoon" /> Telefonisch</label>
           </rhs-radio-group>
+
+          <rhs-text-input
+            label="Uw telefoonnummer"
+            name="telefoon"
+            type="tel"
+            autocomplete="tel"
+            help-text="Verplicht als u kiest voor telefonisch antwoord."
+          ></rhs-text-input>
 
           <rhs-checkbox-group legend="Onderwerp van uw vraag" name="onderwerp">
             <label><input type="checkbox" value="werk" /> Werk en inkomen</label>
