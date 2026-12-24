@@ -1,0 +1,67 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as NotificationStories from './rhs-notification.stories';
+
+<Meta of={NotificationStories} />
+
+# Melding (`<rhs-notification>`)
+
+Met `<rhs-notification>` toon je een opvallende informatie-, bevestigings-, waarschuwings- of foutmelding met passend icoon en toegankelijke ARIA-rol.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={NotificationStories.Standaard} />
+<Controls of={NotificationStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-notification type="warning" heading="Let op">
+  <p>Controleer of uw cao afwijkende afspraken bevat.</p>
+</rhs-notification>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsNotification } from '@rhs/react';
+
+export function Waarschuwing() {
+  return (
+    <RhsNotification type="warning" heading="Let op">
+      <p>Controleer of uw cao afwijkende afspraken bevat.</p>
+    </RhsNotification>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={NotificationStories} />
+
+## Varianten en toestanden
+
+Alle vier typen: `information`, `confirmation`, `warning` en `error` (foutachtergrond op 15% `#d52b1e` op wit voor WCAG AA-contrast).
+
+<Canvas of={NotificationStories.AlleTypen} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** voor belangrijke systeemmeldingen, wijzigingen in regelgeving, bevestigingen en formulierfouten.
+- **Niet gebruiken:** voor gewone redactionele inleidingen — gebruik daarvoor `<rhs-rich-text variant="important">`.
+
+## Toegankelijkheid
+
+- **ARIA-rollen:** gebruikt `role="alert"` voor `warning` en `error`, en `role="status"` voor `information` en `confirmation`.
+- **Contrast:** alle vier achtergronden hebben ruim voldoende contrast (>= 4,5:1) met `--rhs-color-text` (`#0f172a`).
+- **Niet alleen kleur:** elk meldingstype combineert kleur met een eigen icoon en tekst.
+
+## Herkomst
+
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).
+- **Onderzochte pakketten:** `@rijkshuisstijl-community/web-components@6.0.6` (`EUPL-1.2`) en `@nl-rvo/component-library-css@5.2.1` (`CC0-1.0`).

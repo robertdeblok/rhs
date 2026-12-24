@@ -1,11 +1,17 @@
 import React from 'react';
 import { createComponent, type EventName } from '@lit/react';
 import {
+  RhsAccordion as RhsAccordionElement,
+  RhsAccordionItem as RhsAccordionItemElement,
   RhsButton as RhsButtonElement,
+  RhsDownload as RhsDownloadElement,
   RhsHeading as RhsHeadingElement,
   RhsIcon as RhsIconElement,
+  RhsImage as RhsImageElement,
   RhsLink as RhsLinkElement,
+  RhsLinksList as RhsLinksListElement,
   RhsMetaData as RhsMetaDataElement,
+  RhsNotification as RhsNotificationElement,
   RhsRichText as RhsRichTextElement,
   RhsTable as RhsTableElement,
 } from '@rhs/components';
@@ -55,6 +61,45 @@ export const RhsMetaData = createComponent({
   react: React,
 });
 
+export const RhsLinksList = createComponent({
+  tagName: 'rhs-links-list',
+  elementClass: RhsLinksListElement,
+  react: React,
+});
+
+export const RhsAccordion = createComponent({
+  tagName: 'rhs-accordion',
+  elementClass: RhsAccordionElement,
+  react: React,
+});
+
+export const RhsAccordionItem = createComponent({
+  tagName: 'rhs-accordion-item',
+  elementClass: RhsAccordionItemElement,
+  react: React,
+  events: {
+    onRhsToggle: 'rhs-toggle' as EventName<CustomEvent<{ open: boolean; title: string }>>,
+  },
+});
+
+export const RhsImage = createComponent({
+  tagName: 'rhs-image',
+  elementClass: RhsImageElement,
+  react: React,
+});
+
+export const RhsDownload = createComponent({
+  tagName: 'rhs-download',
+  elementClass: RhsDownloadElement,
+  react: React,
+});
+
+export const RhsNotification = createComponent({
+  tagName: 'rhs-notification',
+  elementClass: RhsNotificationElement,
+  react: React,
+});
+
 export type {
   RhsButtonVariant,
   RhsButtonSize,
@@ -64,5 +109,6 @@ export type {
   RhsHeadingAppearance,
   RhsRichTextSize,
   RhsRichTextVariant,
+  RhsNotificationType,
   RhsIconName,
 } from '@rhs/components';

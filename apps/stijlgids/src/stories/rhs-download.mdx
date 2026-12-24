@@ -1,0 +1,78 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as DownloadStories from './rhs-download.stories';
+
+<Meta of={DownloadStories} />
+
+# Download (`<rhs-download>`)
+
+Met `<rhs-download>` bied je een document aan via een native `<a download>` met herkenbaar downloadicoon, titel en documentmetadata (type, datum, formaat, grootte en aantal pagina's).
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={DownloadStories.Standaard} />
+<Controls of={DownloadStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-download
+  href="/documenten/minimumloon-2027.pdf"
+  title="Overzicht bedragen wettelijk minimumloon 2027"
+  type="Publicatie"
+  date="23 december 2026"
+  format="PDF"
+  size="240 kB"
+  pages="4 pagina's"
+></rhs-download>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsDownload } from '@rhs/react';
+
+export function DocumentDownload() {
+  return (
+    <RhsDownload
+      href="/documenten/minimumloon-2027.pdf"
+      title="Overzicht bedragen wettelijk minimumloon 2027"
+      type="Publicatie"
+      date="23 december 2026"
+      format="PDF"
+      size="240 kB"
+      pages="4 pagina's"
+    />
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={DownloadStories} />
+
+## Varianten en toestanden
+
+Volledig downloadblok met hover- en focusstatus op de gehele klikbare kaart.
+
+<Canvas of={DownloadStories.Standaard} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** voor PDF's, formulieren, brochures en rapporten waarbij bezoekers vooraf formaat en bestandsgrootte moeten zien.
+- **Niet gebruiken:** voor gewone links naar webpagina's — gebruik daarvoor `<rhs-link>`.
+
+## Toegankelijkheid
+
+- **Native HTML:** één klikbaar `<a href download>`-element met duidelijk contrast en focusrand.
+- **Machine-leesbare datum:** zet Nederlandse en ISO-datums om naar een geldig `<time datetime="YYYY-MM-DD">`-element.
+
+## Herkomst
+
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).
+- **Onderzochte pakketten:** `@rijkshuisstijl-community/web-components@6.0.6` (`EUPL-1.2`) en `@nl-rvo/component-library-css@5.2.1` (`CC0-1.0`).

@@ -1,0 +1,78 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as AccordionStories from './rhs-accordion.stories';
+
+<Meta of={AccordionStories} />
+
+# Accordeon (`<rhs-accordion>` en `<rhs-accordion-item>`)
+
+Met `<rhs-accordion>` en `<rhs-accordion-item>` presenteer je uitklapbare vragen of secties op basis van native `<details>` en `<summary>`.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={AccordionStories.Standaard} />
+<Controls of={AccordionStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-accordion heading="Veelgestelde vragen" heading-level="2" single>
+  <rhs-accordion-item title="Wanneer veranderen de bedragen?" open>
+    <p>Elk jaar op 1 januari en 1 juli.</p>
+  </rhs-accordion-item>
+  <rhs-accordion-item title="Hoe bereken ik mijn maandloon?">
+    <p>Vermenigvuldig het aantal gewerkte uren met het minimumuurloon.</p>
+  </rhs-accordion-item>
+</rhs-accordion>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsAccordion, RhsAccordionItem } from '@rhs/react';
+
+export function VeelgesteldeVragen() {
+  return (
+    <RhsAccordion heading="Veelgestelde vragen" headingLevel={2} single>
+      <RhsAccordionItem
+        title="Wanneer veranderen de bedragen?"
+        open
+        onRhsToggle={(e) => console.log(e.detail)}
+      >
+        <p>Elk jaar op 1 januari en 1 juli.</p>
+      </RhsAccordionItem>
+    </RhsAccordion>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={AccordionStories} />
+
+## Varianten en toestanden
+
+Meerdere items tegelijk open (standaard) of slechts één item tegelijk open (`single`).
+
+<Canvas of={AccordionStories.EnkelItemOpen} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** voor veelgestelde vragen of optionele verdieping waarbij bezoekers snel de koppen willen scannen.
+- **Niet gebruiken:** om essentiële inhoud te verbergen die elke bezoeker direct moet lezen.
+
+## Toegankelijkheid
+
+- **Native HTML:** elk `<rhs-accordion-item>` gebruikt echte `<details>` en `<summary>`-elementen met ingebouwde toetsenbordbediening (`Enter`, `Spatie`) en schermlezerstatus.
+- **Event:** vuurt `rhs-toggle` (`{ open, title }`) bij openen en sluiten.
+- **Focus:** zichtbare focusrand (`:focus-visible`) op elke `<summary>`-balk.
+
+## Herkomst
+
+- **Advies:** Zelf gebouwd in Lit op basis van native `<details>`/`<summary>` en `@rhs/tokens` (zie `docs/hergebruik.md`).
+- **Onderzochte pakketten:** `@rijkshuisstijl-community/web-components@6.0.6` (`EUPL-1.2`) en `@nl-rvo/component-library-css@5.2.1` (`CC0-1.0`).
