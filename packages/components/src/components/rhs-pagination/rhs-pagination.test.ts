@@ -40,4 +40,22 @@ describe('rhs-pagination', () => {
     expect(el.shadowRoot?.querySelector('[aria-current="page"]')?.textContent?.trim()).toBe('1');
     expect(warnSpy).toHaveBeenCalled();
   });
+
+  it('negeert Ctrl- of Cmd-klik zodat openen in nieuw tabblad blijft werken', async () => {
+    const el = document.createElement('rhs-pagination') as RhsPagination;
+    el.current = 2;
+    el.total = 5;
+    document.body.appendChild(el);
+    await el.updateComplete;
+
+    const handler = vi.fn((e: Event) => e.preventDefault());
+    el.addEventListener('rhs-page-change', handler);
+
+    const nextLink = el.shadowRoot?.querySelector<HTMLAnchorElement>('a[rel="next"]');
+    const ctrlEvent = new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
+    nextLink?.dispatchEvent(ctrlEvent);
+
+    expect(handler).not.toHaveBeenCalled();
+    expect(ctrlEvent.defaultPrevented).toBe(false);
+  });
 });

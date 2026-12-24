@@ -151,6 +151,17 @@ export class RhsPagination extends LitElement {
   }
 
   private handlePageClick(event: MouseEvent, page: number): void {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
     const changeEvent = new CustomEvent('rhs-page-change', {
       bubbles: true,
       composed: true,
