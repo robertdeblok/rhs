@@ -1,0 +1,30 @@
+{
+  "name": "rhs-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Componentenbibliotheek Rijksoverheid.nl (Web Components, Design Tokens, React wrappers en Storybook stijlgids)",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter @rhs/tokens build && pnpm --filter @rhs/components build && pnpm --filter @rhs/react build && pnpm --filter @rhs/stijlgids build",
+    "dev": "pnpm --filter @rhs/stijlgids dev",
+    "lint": "eslint \"packages/*/src/**/*.{ts,tsx}\" \"apps/stijlgids/src/**/*.{ts,tsx}\" && node scripts/check-tokens.mjs",
+    "typecheck": "pnpm -r typecheck",
+    "test:unit": "pnpm --filter @rhs/tokens test && pnpm --filter @rhs/components test && pnpm --filter @rhs/react test",
+    "test:e2e": "playwright test",
+    "test": "pnpm test:unit && pnpm test:e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@eslint/js": "^9.25.0",
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.0",
+    "eslint": "^9.25.0",
+    "globals": "^16.0.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.31.0",
+    "vitest": "^3.1.2"
+  }
+}

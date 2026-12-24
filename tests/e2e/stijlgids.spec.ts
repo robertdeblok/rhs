@@ -1,0 +1,122 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+const SCREENSHOT_DIR = path.resolve('test-results/screenshots');
+
+const BUTTON_STORIES = [
+  'basis-knop-rhs-button--standaard',
+  'basis-knop-rhs-button--alle-varianten',
+  'basis-knop-rhs-button--alle-maten',
+  'basis-knop-rhs-button--met-icoon-en-icon-only',
+];
+
+const TABLE_STORIES = [
+  'inhoud-tabel-rhs-table--minimumloon-2027',
+  'inhoud-tabel-rhs-table--prototype-generator',
+  'inhoud-tabel-rhs-table--brede-tabel-scroll',
+  'inhoud-tabel-rhs-table--zonder-kolomkoppen',
+];
+
+test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
+  test('bevat noindex meta-tag en zichtbare niet-officiële disclaimer', async ({ page }) => {
+    await page.goto('/');
+    const robotsManager = await page.locator('meta[name="robots"]').getAttribute('content');
+    expect(robotsManager).toContain('noindex');
+
+    await page.goto('/iframe.html?id=basis-knop-rhs-button--standaard&viewMode=story');
+    const robotsPreview = await page.locator('meta[name="robots"]').getAttribute('content');
+    expect(robotsPreview).toContain('noindex');
+    await expect(page.locator('.rhs-disclaimer')).toContainText('Geen officiële Rijksoverheid-website');
+  });
+
+  for (const storyId of [...BUTTON_STORIES, ...TABLE_STORIES]) {
+    test(`axe-core WCAG 2.2 AA zonder overtredingen: ${storyId}`, async ({ page }) => {
+      await page.goto(`/iframe.html?id=${storyId}&viewMode=story`);
+      await page.waitForSelector('#storybook-root > *');
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
+        .analyze();
+      expect(results.violations).toEqual([]);
+    });
+  }
+
+  test('rhs-button reageert op alle attributen, toetsenbordfocus en 40/48/56px hoogtes', async ({ page }) => {
+    await page.goto('/iframe.html?id=basis-knop-rhs-button--alle-maten&viewMode=story');
+    await page.waitForSelector('rhs-button');
+
+    const heights = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('rhs-button')).map((el) =>
+        Math.round(el.shadowRoot!.querySelector('button')!.getBoundingClientRect().height)
+      )
+    );
+    expect(heights).toEqual([40, 48, 56]);
+
+    // Toetsenbordfocus op eerste knop
+    await page.keyboard.press('Tab');
+    const activeTag = await page.evaluate(() => document.activeElement?.tagName.toLowerCase());
+    expect(activeTag).toBe('rhs-button');
+
+    // Live attribuutwijziging via DOM
+    await page.goto('/iframe.html?id=basis-knop-rhs-button--standaard&viewMode=story');
+    await page.waitForSelector('rhs-button');
+    const innerTagAfterHref = await page.evaluate(async () => {
+      const btn = document.querySelector('rhs-button') as HTMLElement & {
+        variant: string;
+        size: string;
+        icon: string;
+        href: string;
+        updateComplete: Promise<boolean>;
+      };
+      btn.variant = 'cta';
+      btn.size = 'large';
+      btn.icon = 'arrow-right';
+      btn.href = 'https://www.rijksoverheid.nl';
+      await btn.updateComplete;
+      return btn.shadowRoot?.querySelector('a')?.tagName.toLowerCase();
+    });
+    expect(innerTagAfterHref).toBe('a');
+  });
+
+  test('rhs-table werkt op 320px zonder pagina-overflow; alleen tabel scrolt horizontaal', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto('/iframe.html?id=inhoud-tabel-rhs-table--brede-tabel-scroll&viewMode=story');
+    await page.waitForSelector('rhs-table table');
+
+    const metrics = await page.evaluate(() => {
+      const docOverflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+      const scrollEl = document.querySelector('rhs-table') as HTMLElement;
+      const tableOverflow = scrollEl.scrollWidth - scrollEl.clientWidth;
+      return { docOverflow, tableOverflow };
+    });
+
+    expect(metrics.docOverflow).toBeLessThanOrEqual(1);
+    expect(metrics.tableOverflow).toBeGreaterThan(0);
+  });
+
+  test('maakt responsive screenshots op 375px, 768px en 1280px', async ({ page }) => {
+    fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+    const viewports = [
+      { name: '375', width: 375, height: 812 },
+      { name: '768', width: 768, height: 900 },
+      { name: '1280', width: 1280, height: 900 },
+    ];
+    const targets = [
+      { slug: 'rhs-button', storyId: 'basis-knop-rhs-button--alle-varianten' },
+      { slug: 'rhs-table-minimumloon', storyId: 'inhoud-tabel-rhs-table--minimumloon-2027' },
+      { slug: 'rhs-table-breed', storyId: 'inhoud-tabel-rhs-table--brede-tabel-scroll' },
+    ];
+
+    for (const vp of viewports) {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      for (const target of targets) {
+        await page.goto(`/iframe.html?id=${target.storyId}&viewMode=story`);
+        await page.waitForSelector('#storybook-root > *');
+        const outPath = path.join(SCREENSHOT_DIR, `${target.slug}-${vp.name}.png`);
+        await page.screenshot({ path: outPath, fullPage: true });
+        expect(fs.existsSync(outPath)).toBe(true);
+      }
+    }
+  });
+});

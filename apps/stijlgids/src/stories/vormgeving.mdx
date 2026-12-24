@@ -1,0 +1,70 @@
+import { Meta } from '@storybook/blocks';
+import { tokens } from '@rhs/tokens';
+
+<Meta title="Vormgeving/Design tokens" />
+
+# Design tokens (`@rhs/tokens`)
+
+Alle kleuren, typografie, afstanden, maten, afrondingen en breekpunten komen uit één JSON-bronbestand (`packages/tokens/src/tokens.json`) en worden gecompileerd naar CSS-variabelen (`--rhs-*`).
+
+## Kleuren
+
+<table>
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>Waarde</th>
+      <th>Voorbeeld</th>
+    </tr>
+  </thead>
+  <tbody>
+    {Object.entries(tokens.color).map(([key, val]) => (
+      <tr key={key}>
+        <td><code>--rhs-color-{key}</code></td>
+        <td><code>{val}</code></td>
+        <td>
+          <span
+            style={{
+              display: 'inline-block',
+              width: '32px',
+              height: '20px',
+              backgroundColor: val,
+              border: '1px solid #cbd5e1',
+              verticalAlign: 'middle',
+            }}
+          />
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Typografie
+
+Lettertype (fallback zonder gekopieerde RijksSans): <code>{tokens.font['family-sans']}</code>
+
+<table>
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>Waarde</th>
+    </tr>
+  </thead>
+  <tbody>
+    {Object.entries(tokens.font).map(([key, val]) => (
+      <tr key={key}>
+        <td><code>--rhs-font-{key}</code></td>
+        <td><code>{val}</code></td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Afstanden, maten, afrondingen en breekpunten
+
+- **Knophoogtes:** `small` = <code>{tokens.size['button-height-sm']}</code>, `medium` = <code>{tokens.size['button-height-md']}</code>, `large` = <code>{tokens.size['button-height-lg']}</code>
+- **Tabel-celafstand:** `--rhs-space-md` = <code>{tokens.space.md}</code>
+- **Kaartafronding:** `--rhs-radius-card` = <code>{tokens.radius.card}</code>
+- **Titelbalk/footer-hoek:** `--rhs-radius-brand-corner` = <code>{tokens.radius['brand-corner']}</code>
+- **Breekpunten:** `sm` = <code>{tokens.breakpoint.sm}</code>, `md` = <code>{tokens.breakpoint.md}</code>, `lg` = <code>{tokens.breakpoint.lg}</code>, `xl` = <code>{tokens.breakpoint.xl}</code>
+- **Inhoudsbreedtes:** smal = <code>{tokens.size['content-narrow']}</code>, breed = <code>{tokens.size['content-wide']}</code>

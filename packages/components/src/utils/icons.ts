@@ -1,0 +1,39 @@
+import { svg, type TemplateResult } from 'lit';
+
+export const RHS_ICONS = [
+  'arrow-right',
+  'arrow-left',
+  'chevron-down',
+  'chevron-right',
+  'external',
+  'download',
+  'search',
+  'close',
+  'check',
+  'info',
+  'warning',
+] as const;
+
+export type RhsIconName = (typeof RHS_ICONS)[number];
+
+const ICON_PATHS: Record<RhsIconName, TemplateResult> = {
+  'arrow-right': svg`<path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  'arrow-left': svg`<path d="M19 12H5m6 6-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  'chevron-down': svg`<path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  'chevron-right': svg`<path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  external: svg`<path d="M14 5h5v5m0-5L10 14M19 14v5H5V5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  download: svg`<path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  search: svg`<circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4.35-4.35" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+  close: svg`<path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+  check: svg`<path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  info: svg`<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5m0-8h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`,
+  warning: svg`<path d="M12 4 3 19h18L12 4zm0 6v4m0 3h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+};
+
+export function isKnownIcon(name: string): name is RhsIconName {
+  return name in ICON_PATHS;
+}
+
+export function renderIconSvg(name: RhsIconName): TemplateResult {
+  return svg`<svg class="rhs-button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON_PATHS[name]}</svg>`;
+}
