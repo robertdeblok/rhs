@@ -30,6 +30,9 @@ const meta: Meta<RhsHeaderArgs> = {
       home-href=${args.homeHref}
       skip-target=${args.skipTarget}
     ></rhs-header>
+    <div id="main-content" tabindex="-1" style="padding: var(--rhs-space-lg);">
+      Hoofdinhoud (doel van de skiplink).
+    </div>
   `,
 };
 
