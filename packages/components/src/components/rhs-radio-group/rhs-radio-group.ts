@@ -148,9 +148,7 @@ export class RhsRadioGroup extends LitElement {
     for (const radio of radios) {
       radio.name = groupName;
       radio.required = this.required;
-      if (this.value) {
-        radio.checked = radio.value === this.value;
-      }
+      radio.checked = Boolean(this.value) && radio.value === this.value;
       if (hasError) {
         radio.setAttribute('aria-invalid', 'true');
       } else {
