@@ -66,6 +66,10 @@ export class RhsCard extends LitElement {
       background-color: var(--rhs-color-surface-subtle);
     }
 
+    .rhs-card--solid .rhs-card__figure {
+      background-color: var(--rhs-color-brand);
+    }
+
     .rhs-card__image {
       display: block;
       width: 100%;
