@@ -1,0 +1,62 @@
+import { Meta, Canvas, ArgTypes, Source } from '@storybook/blocks';
+import * as CheckboxStories from './rhs-checkbox-group.stories';
+
+<Meta of={CheckboxStories} />
+
+# Aankruisvakken (`<rhs-checkbox-group>`)
+
+Groepeert native `<input type="checkbox">`-opties binnen een `<fieldset>` met `<legend>` zodat bezoekers nul, één of meerdere keuzes kunnen aanvinken.
+
+## Werkend voorbeeld
+
+<Canvas of={CheckboxStories.Standaard} />
+
+## Codevoorbeelden
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-checkbox-group legend="Waar gaat uw vraag over?" name="onderwerpen">
+  <label><input type="checkbox" value="werk" /> Werk en inkomen</label>
+  <label><input type="checkbox" value="wonen" /> Bouwen en wonen</label>
+</rhs-checkbox-group>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsCheckboxGroup } from '@rhs/react';
+
+export function OnderwerpKeuze() {
+  return (
+    <RhsCheckboxGroup legend="Waar gaat uw vraag over?" name="onderwerpen">
+      <label><input type="checkbox" value="werk" /> Werk en inkomen</label>
+      <label><input type="checkbox" value="wonen" /> Bouwen en wonen</label>
+    </RhsCheckboxGroup>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={CheckboxStories} />
+
+## Varianten en toestanden
+
+<Canvas of={CheckboxStories.MetFoutmelding} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** wanneer meerdere keuzes tegelijk zijn toegestaan of voor één bevestigingsvakje.
+- **Niet gebruiken:** als slechts één keuze mag; gebruik dan `<rhs-radio-group>`.
+
+## Toegankelijkheid
+
+- Native `<fieldset>`, `<legend>` en `<input type="checkbox">` blijven in Light DOM met een klikhoogte van minimaal 40 px.
+
+## Herkomst
+
+- Visuele referentie: [Rijksoverheid.nl — Contactformulier](https://www.rijksoverheid.nl/contact/contactformulier).
+- Status: zelf gebouwd met design tokens uit `packages/tokens` (zie `docs/hergebruik.md`).
