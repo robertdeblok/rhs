@@ -39,7 +39,7 @@ const meta: Meta<RhsRichTextArgs> = {
         <li>Brutobedragen gelden per gewerkt uur.</li>
         <li>Voor jongeren onder de 21 jaar gelden vaste jeugdlonen.</li>
       </ul>
-      <p>
+      <p id="minimumloon">
         Bekijk ook de <a href="#minimumloon">uitleg over het minimumloon</a>.
       </p>
     </rhs-rich-text>

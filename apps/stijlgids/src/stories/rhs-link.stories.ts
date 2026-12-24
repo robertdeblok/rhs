@@ -31,7 +31,7 @@ const meta: Meta<RhsLinkArgs> = {
   },
   args: {
     label: 'Bekijk de bedragen van het minimumloon',
-    href: '/onderwerpen/minimumloon/bedragen-minimumloon',
+    href: '#minimumloon',
     external: false,
     icon: '',
   },
@@ -59,10 +59,10 @@ export const ExterneLink: Story = {
 export const AlleVarianten: Story = {
   render: () => html`
     <div style="display: flex; flex-direction: column; gap: 12px;">
-      <rhs-link href="/onderwerpen/minimumloon">Interne link naar onderwerp</rhs-link>
+      <rhs-link href="#minimumloon">Interne link naar onderwerp</rhs-link>
       <rhs-link href="https://wetten.overheid.nl" external>Externe link naar overheid.nl</rhs-link>
-      <rhs-link href="/documenten/brochure.pdf" icon="download">Direct naar document</rhs-link>
-      <rhs-link href="/volgende" icon="arrow-right">Ga verder</rhs-link>
+      <rhs-link href="#brochure" icon="download">Direct naar document</rhs-link>
+      <rhs-link href="#volgende" icon="arrow-right">Ga verder</rhs-link>
     </div>
   `,
 };
