@@ -1,0 +1,74 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as ImageStories from './rhs-image.stories';
+
+<Meta of={ImageStories} />
+
+# Afbeelding (`<rhs-image>`)
+
+Met `<rhs-image>` toon je een afbeelding in een semantische `<figure>` met optioneel onderschrift, bronvermelding (`credits`), brede weergave (`full-width`) en vergrootweergave (`enlargeable`) via een native `<dialog>`.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={ImageStories.Standaard} />
+<Controls of={ImageStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-image
+  src="/beelden/grafiek.svg"
+  alt="Staafgrafiek van het minimumuurloon"
+  caption="Ontwikkeling van het minimumuurloon."
+  credits="Ministerie van SZW"
+  enlargeable
+></rhs-image>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsImage } from '@rhs/react';
+
+export function Grafiek() {
+  return (
+    <RhsImage
+      src="/beelden/grafiek.svg"
+      alt="Staafgrafiek van het minimumuurloon"
+      caption="Ontwikkeling van het minimumuurloon."
+      credits="Ministerie van SZW"
+      enlargeable
+    />
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={ImageStories} />
+
+## Varianten en toestanden
+
+Smalle inhoudsbreedte (768 px) met vergrootknop en brede weergave (`full-width`, 1168 px).
+
+<Canvas of={ImageStories.VolledigeBreedte} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** voor informatieve foto's, grafieken en diagrammen die uitleg ondersteunen.
+- **Niet gebruiken:** zonder zinvolle `alt`-tekst wanneer de afbeelding informatie bevat (alleen leeg laten bij puur decoratief beeld).
+
+## Toegankelijkheid
+
+- **Native HTML:** gebruikt `<figure>`, `<img>`, `<figcaption>` en een native `<dialog>` met `Escape`-sluiting en zichtbare sluitknop bij `enlargeable`.
+- **Lazy loading:** afbeeldingen laden met `loading="lazy"`.
+
+## Herkomst
+
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).
+- **Onderzochte pakketten:** `@rijkshuisstijl-community/web-components@6.0.6` (`EUPL-1.2`) en `@nl-rvo/component-library-css@5.2.1` (`CC0-1.0`).

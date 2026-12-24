@@ -1,0 +1,73 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/blocks';
+import * as LinksListStories from './rhs-links-list.stories';
+
+<Meta of={LinksListStories} />
+
+# Linklijst (`<rhs-links-list>`)
+
+Met `<rhs-links-list>` groepeer je verwante links met een optionele kop en weergave in één of twee kolommen, terwijl de native `<ul>`/`<li>`/`<a>` in de Light DOM behouden blijft.
+
+> **Geen officiële Rijksoverheid-website:** deze documentatie hoort bij de technische RHS-componentenbibliotheek.
+
+## Werkend voorbeeld
+
+<Canvas of={LinksListStories.Standaard} />
+<Controls of={LinksListStories.Standaard} />
+
+## Codevoorbeelden (HTML en React)
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-links-list heading="Zie ook" heading-level="2" columns="2">
+  <ul>
+    <li><a href="https://www.rijksoverheid.nl/onderwerpen/minimumloon">Minimumloon</a></li>
+    <li><a href="https://www.rijksoverheid.nl/onderwerpen/vakantiedagen-en-vakantiegeld">Vakantiegeld</a></li>
+  </ul>
+</rhs-links-list>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsLinksList } from '@rhs/react';
+
+export function ZieOok() {
+  return (
+    <RhsLinksList heading="Zie ook" headingLevel={2} columns={2}>
+      <ul>
+        <li><a href="https://www.rijksoverheid.nl/onderwerpen/minimumloon">Minimumloon</a></li>
+        <li><a href="https://www.rijksoverheid.nl/onderwerpen/vakantiedagen-en-vakantiegeld">Vakantiegeld</a></li>
+      </ul>
+    </RhsLinksList>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={LinksListStories} />
+
+## Varianten en toestanden
+
+Linklijst in één kolom en in twee kolommen op bredere schermen (`>= 768px`).
+
+<Canvas of={LinksListStories.TweeKolommen} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** voor secties zoals "Zie ook", gerelateerde onderwerpen of themalijsten onderaan of naast inhoud.
+- **Niet gebruiken:** voor hoofdnavigatie of kruimelpad (daarvoor komen `<rhs-header-nav>` en `<rhs-breadcrumbs>` in Fase 2).
+
+## Toegankelijkheid
+
+- **Leesbaar zonder JavaScript:** de native `<ul>`/`<li>`/`<a>` staat direct in de Light DOM en wordt nooit verplaatst.
+- **VoiceOver/Safari:** zet automatisch `role="list"` op de `<ul>` zodat lijstsemantiek behouden blijft ondanks `list-style: none`.
+- **Koppenhiërarchie:** stel `heading-level` (`2`–`6`) af op de omringende pagina.
+
+## Herkomst
+
+- **Advies:** Zelf gebouwd in Lit op basis van `@rhs/tokens` (zie `docs/hergebruik.md`).
+- **Onderzochte pakketten:** `@rijkshuisstijl-community/web-components@6.0.6` (`EUPL-1.2`) en `@nl-rvo/component-library-css@5.2.1` (`CC0-1.0`).

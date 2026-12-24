@@ -35,6 +35,19 @@ const FASE_1A_STORIES = [
   'basis-metadata-rhs-meta-data--nieuwsbericht',
 ];
 
+const FASE_1B_STORIES = [
+  'navigatie-linklijst-rhs-links-list--standaard',
+  'navigatie-linklijst-rhs-links-list--twee-kolommen',
+  'inhoud-accordeon-rhs-accordion--standaard',
+  'inhoud-accordeon-rhs-accordion--enkel-item-open',
+  'inhoud-afbeelding-rhs-image--standaard',
+  'inhoud-afbeelding-rhs-image--volledige-breedte',
+  'inhoud-download-rhs-download--standaard',
+  'inhoud-melding-rhs-notification--standaard',
+  'inhoud-melding-rhs-notification--alle-typen',
+  'templates-inhoudspagina-minimumloon-fase-1--minimumloon-inhoudspagina',
+];
+
 test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
   test('bevat noindex meta-tag en zichtbare niet-officiële disclaimer', async ({ page }) => {
     await page.goto('/');
@@ -47,7 +60,7 @@ test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
     await expect(page.locator('.rhs-disclaimer')).toContainText('Geen officiële Rijksoverheid-website');
   });
 
-  for (const storyId of [...BUTTON_STORIES, ...TABLE_STORIES, ...FASE_1A_STORIES]) {
+  for (const storyId of [...BUTTON_STORIES, ...TABLE_STORIES, ...FASE_1A_STORIES, ...FASE_1B_STORIES]) {
     test(`axe-core WCAG 2.2 AA zonder overtredingen: ${storyId}`, async ({ page }) => {
       await page.goto(`/iframe.html?id=${storyId}&viewMode=story`);
       await page.waitForSelector('#storybook-root > *');
@@ -125,6 +138,8 @@ test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
       { slug: 'rhs-heading', storyId: 'basis-kop-rhs-heading--alle-niveaus' },
       { slug: 'rhs-link', storyId: 'basis-link-rhs-link--alle-varianten' },
       { slug: 'rhs-rich-text', storyId: 'basis-tekstblok-rhs-rich-text--belangrijke-inleiding' },
+      { slug: 'rhs-notification', storyId: 'inhoud-melding-rhs-notification--alle-typen' },
+      { slug: 'minimumloon-inhoudspagina', storyId: 'templates-inhoudspagina-minimumloon-fase-1--minimumloon-inhoudspagina' },
     ];
 
     for (const vp of viewports) {

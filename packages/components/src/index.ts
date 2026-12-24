@@ -28,4 +28,13 @@ export {
   type RhsRichTextVariant,
 } from './components/rhs-rich-text/rhs-rich-text.js';
 export { RhsMetaData } from './components/rhs-meta-data/rhs-meta-data.js';
+export { RhsLinksList } from './components/rhs-links-list/rhs-links-list.js';
+export { RhsAccordion, RhsAccordionItem } from './components/rhs-accordion/rhs-accordion.js';
+export { RhsImage } from './components/rhs-image/rhs-image.js';
+export { RhsDownload } from './components/rhs-download/rhs-download.js';
+export {
+  RhsNotification,
+  RHS_NOTIFICATION_TYPES,
+  type RhsNotificationType,
+} from './components/rhs-notification/rhs-notification.js';
 export { RHS_ICONS, type RhsIconName } from './utils/icons.js';
