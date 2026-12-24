@@ -142,8 +142,14 @@ export class RhsCheckboxGroup extends LitElement {
     const hasError = Boolean((this.error ?? '').trim());
 
     for (const box of boxes) {
-      if (groupName && !box.hasAttribute('name')) {
-        box.name = groupName;
+      if (groupName) {
+        if (!box.hasAttribute('name') || box.dataset.rhsManagedName === 'true') {
+          box.name = groupName;
+          box.dataset.rhsManagedName = 'true';
+        }
+      } else if (box.dataset.rhsManagedName === 'true') {
+        box.removeAttribute('name');
+        delete box.dataset.rhsManagedName;
       }
       if (hasError) {
         box.setAttribute('aria-invalid', 'true');
