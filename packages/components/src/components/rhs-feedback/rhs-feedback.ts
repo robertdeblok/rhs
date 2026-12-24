@@ -92,7 +92,7 @@ export class RhsFeedback extends LitElement {
   @state()
   private submitted: 'yes' | 'no' | null = null;
 
-  private handleAnswer(answer: 'yes' | 'no'): void {
+  private async handleAnswer(answer: 'yes' | 'no'): Promise<void> {
     this.submitted = answer;
     this.dispatchEvent(
       new CustomEvent('rhs-feedback', {
@@ -101,6 +101,8 @@ export class RhsFeedback extends LitElement {
         detail: { answer },
       })
     );
+    await this.updateComplete;
+    this.shadowRoot?.querySelector<HTMLElement>('.rhs-feedback__confirmation')?.focus();
   }
 
   override render() {
@@ -113,7 +115,7 @@ export class RhsFeedback extends LitElement {
       <section class="rhs-feedback" aria-label=${q}>
         <p class="rhs-feedback__question">${q}</p>
         ${this.submitted
-          ? html`<p class="rhs-feedback__confirmation" role="status">${confirmText}</p>`
+          ? html`<p class="rhs-feedback__confirmation" role="status" tabindex="-1">${confirmText}</p>`
           : html`
               <div class="rhs-feedback__actions">
                 <button
