@@ -191,7 +191,7 @@ export class RhsSearchBar extends LitElement {
         bubbles: true,
         composed: true,
         detail: {
-          value: this.value,
+          value: this.value ?? '',
         },
       })
     );
@@ -201,8 +201,9 @@ export class RhsSearchBar extends LitElement {
     const cleanLabel = (this.label ?? '').trim() || 'Zoeken op deze website';
     const cleanName = (this.name ?? '').trim() || 'q';
     const cleanAction = (this.action ?? '').trim();
+    const currentValue = this.value ?? '';
     const maxLen = this.validMaxlength;
-    const showClear = this.clearable && this.value.length > 0;
+    const showClear = this.clearable && currentValue.length > 0;
 
     return html`
       <form
@@ -220,7 +221,7 @@ export class RhsSearchBar extends LitElement {
           class="rhs-search-bar__input"
           type="search"
           name=${cleanName}
-          .value=${this.value}
+          .value=${currentValue}
           placeholder=${cleanLabel}
           maxlength=${maxLen ?? nothing}
           @input=${this.handleInput}

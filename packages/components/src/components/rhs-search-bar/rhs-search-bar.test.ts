@@ -49,4 +49,18 @@ describe('rhs-search-bar', () => {
     expect(input?.hasAttribute('maxlength')).toBe(false);
     expect(warnSpy).toHaveBeenCalled();
   });
+
+  it('blijft heel wanneer het value-attribuut wordt verwijderd bij clearable', async () => {
+    const el = document.createElement('rhs-search-bar') as RhsSearchBar;
+    el.setAttribute('value', 'minimumloon');
+    el.setAttribute('clearable', '');
+    document.body.appendChild(el);
+    await el.updateComplete;
+
+    el.removeAttribute('value');
+    await el.updateComplete;
+
+    expect(el.shadowRoot?.querySelector('input')?.value).toBe('');
+    expect(el.shadowRoot?.querySelector('.rhs-search-bar__clear')).toBeNull();
+  });
 });
