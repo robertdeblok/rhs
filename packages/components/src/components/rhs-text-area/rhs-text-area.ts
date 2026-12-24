@@ -56,7 +56,7 @@ export class RhsTextArea extends LitElement {
       margin: var(--rhs-space-0);
       padding: var(--rhs-space-xs) var(--rhs-space-sm);
       background-color: var(--rhs-color-error-bg);
-      color: var(--rhs-color-error);
+      color: var(--rhs-color-text);
       font-size: var(--rhs-font-size-sm);
       line-height: var(--rhs-font-line-height-sm);
       font-weight: var(--rhs-font-weight-semibold);
