@@ -1,0 +1,61 @@
+import { Meta, Canvas, ArgTypes, Source } from '@storybook/blocks';
+import * as TextAreaStories from './rhs-text-area.stories';
+
+<Meta of={TextAreaStories} />
+
+# Tekstvak (`<rhs-text-area>`)
+
+Een meerregelig tekstvak voor langere vragen of toelichtingen, met optionele hulptekst, foutmelding en live tekenteller.
+
+## Werkend voorbeeld
+
+<Canvas of={TextAreaStories.Standaard} />
+
+## Codevoorbeelden
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-text-area
+  label="Uw vraag"
+  name="vraag"
+  rows="5"
+  maxlength="1000"
+  help-text="Vermeld geen vertrouwelijke gegevens zoals uw BSN."
+  required
+></rhs-text-area>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsTextArea } from '@rhs/react';
+
+export function VraagVeld() {
+  return <RhsTextArea label="Uw vraag" name="vraag" rows={5} maxlength={1000} required />;
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={TextAreaStories} />
+
+## Varianten en toestanden
+
+<Canvas of={TextAreaStories.MetFoutmelding} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** wanneer de bezoeker meerdere zinnen of alinea's kan invoeren.
+- **Niet gebruiken:** voor korte gegevens zoals naam of postcode; gebruik dan `<rhs-text-input>`.
+
+## Toegankelijkheid
+
+- Native `<label>` + `<textarea>` met `aria-describedby` voor hulptekst, foutmelding en tekenteller (`aria-live="polite"`).
+
+## Herkomst
+
+- Visuele referentie: [Rijksoverheid.nl — Contactformulier](https://www.rijksoverheid.nl/contact/contactformulier).
+- Status: zelf gebouwd met design tokens uit `packages/tokens` (zie `docs/hergebruik.md`).

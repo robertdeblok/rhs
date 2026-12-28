@@ -1,0 +1,62 @@
+import { Meta, Canvas, ArgTypes, Source } from '@storybook/blocks';
+import * as RadioStories from './rhs-radio-group.stories';
+
+<Meta of={RadioStories} />
+
+# Keuzerondjes (`<rhs-radio-group>`)
+
+Groepeert native `<input type="radio">`-opties binnen een `<fieldset>` met `<legend>` zodat de bezoeker precies één keuze kan maken.
+
+## Werkend voorbeeld
+
+<Canvas of={RadioStories.Standaard} />
+
+## Codevoorbeelden
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-radio-group legend="Hoe wilt u antwoord ontvangen?" name="kanaal" value="email" required>
+  <label><input type="radio" value="email" /> Per e-mail</label>
+  <label><input type="radio" value="telefoon" /> Telefonisch</label>
+</rhs-radio-group>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsRadioGroup } from '@rhs/react';
+
+export function KanaalKeuze() {
+  return (
+    <RhsRadioGroup legend="Hoe wilt u antwoord ontvangen?" name="kanaal" value="email" required>
+      <label><input type="radio" value="email" /> Per e-mail</label>
+      <label><input type="radio" value="telefoon" /> Telefonisch</label>
+    </RhsRadioGroup>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={RadioStories} />
+
+## Varianten en toestanden
+
+<Canvas of={RadioStories.MetFoutmelding} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** bij twee tot zeven elkaar uitsluitende opties.
+- **Niet gebruiken:** wanneer meerdere keuzes tegelijk mogelijk zijn; gebruik dan `<rhs-checkbox-group>`.
+
+## Toegankelijkheid
+
+- Gebruikt native `<fieldset>`, `<legend>` en `<input type="radio">` in Light DOM, zodat opties ook zonder JavaScript leesbaar en bruikbaar blijven.
+
+## Herkomst
+
+- Visuele referentie: [Rijksoverheid.nl — Contactformulier](https://www.rijksoverheid.nl/contact/contactformulier).
+- Status: zelf gebouwd met design tokens uit `packages/tokens` (zie `docs/hergebruik.md`).

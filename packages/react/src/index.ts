@@ -8,7 +8,9 @@ import {
   RhsButton as RhsButtonElement,
   RhsCard as RhsCardElement,
   RhsCardGrid as RhsCardGridElement,
+  RhsCheckboxGroup as RhsCheckboxGroupElement,
   RhsDownload as RhsDownloadElement,
+  RhsFeedback as RhsFeedbackElement,
   RhsFooter as RhsFooterElement,
   RhsHeader as RhsHeaderElement,
   RhsHeading as RhsHeadingElement,
@@ -24,12 +26,15 @@ import {
   RhsNavBar as RhsNavBarElement,
   RhsNotification as RhsNotificationElement,
   RhsPagination as RhsPaginationElement,
+  RhsRadioGroup as RhsRadioGroupElement,
   RhsRelated as RhsRelatedElement,
   RhsRichText as RhsRichTextElement,
   RhsSearchBar as RhsSearchBarElement,
   RhsSocialLink as RhsSocialLinkElement,
   RhsSocialLinks as RhsSocialLinksElement,
   RhsTable as RhsTableElement,
+  RhsTextArea as RhsTextAreaElement,
+  RhsTextInput as RhsTextInputElement,
   RhsTimeline as RhsTimelineElement,
   RhsTimelineItem as RhsTimelineItemElement,
   RhsVideo as RhsVideoElement,
@@ -244,6 +249,53 @@ export const RhsSocialLink = createComponent({
   tagName: 'rhs-social-link',
   elementClass: RhsSocialLinkElement,
   react: React,
+});
+
+export const RhsTextInput = createComponent({
+  tagName: 'rhs-text-input',
+  elementClass: RhsTextInputElement,
+  react: React,
+  events: {
+    onRhsInput: 'rhs-input' as EventName<CustomEvent<{ value: string; name: string }>>,
+    onRhsChange: 'rhs-change' as EventName<CustomEvent<{ value: string; name: string }>>,
+  },
+});
+
+export const RhsTextArea = createComponent({
+  tagName: 'rhs-text-area',
+  elementClass: RhsTextAreaElement,
+  react: React,
+  events: {
+    onRhsInput: 'rhs-input' as EventName<CustomEvent<{ value: string; name: string }>>,
+    onRhsChange: 'rhs-change' as EventName<CustomEvent<{ value: string; name: string }>>,
+  },
+});
+
+export const RhsRadioGroup = createComponent({
+  tagName: 'rhs-radio-group',
+  elementClass: RhsRadioGroupElement,
+  react: React,
+  events: {
+    onRhsChange: 'rhs-change' as EventName<CustomEvent<{ value: string; name: string }>>,
+  },
+});
+
+export const RhsCheckboxGroup = createComponent({
+  tagName: 'rhs-checkbox-group',
+  elementClass: RhsCheckboxGroupElement,
+  react: React,
+  events: {
+    onRhsChange: 'rhs-change' as EventName<CustomEvent<{ values: string[]; name: string }>>,
+  },
+});
+
+export const RhsFeedback = createComponent({
+  tagName: 'rhs-feedback',
+  elementClass: RhsFeedbackElement,
+  react: React,
+  events: {
+    onRhsFeedback: 'rhs-feedback' as EventName<CustomEvent<{ answer: 'yes' | 'no' }>>,
+  },
 });
 
 export type {

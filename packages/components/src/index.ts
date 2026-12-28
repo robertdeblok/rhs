@@ -57,4 +57,9 @@ export {
   RhsSocialLink,
   type RhsSocialNetwork,
 } from './components/rhs-social-links/rhs-social-links.js';
+export { RhsTextInput, type RhsTextInputType } from './components/rhs-text-input/rhs-text-input.js';
+export { RhsTextArea } from './components/rhs-text-area/rhs-text-area.js';
+export { RhsRadioGroup } from './components/rhs-radio-group/rhs-radio-group.js';
+export { RhsCheckboxGroup } from './components/rhs-checkbox-group/rhs-checkbox-group.js';
+export { RhsFeedback } from './components/rhs-feedback/rhs-feedback.js';
 export { RHS_ICONS, type RhsIconName } from './utils/icons.js';
