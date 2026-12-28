@@ -31,7 +31,7 @@ Laad de design tokens CSS en registreer de Web Components eenmalig:
 <rhs-header organisation="Rijksoverheid" skip-target="#hoofdinhoud"></rhs-header>
 <rhs-nav-bar page-title="Minimumloon"></rhs-nav-bar>
 
-<main id="hoofdinhoud" style="max-width: var(--rhs-layout-narrow); margin: 0 auto;">
+<main id="hoofdinhoud" style="max-width: var(--rhs-size-content-narrow); margin: 0 auto;">
   <rhs-heading level="1" appearance="1">Bedragen minimumloon</rhs-heading>
   <rhs-rich-text variant="important" size="large">
     <p>Inleiding op de inhoudspagina.</p>
@@ -67,8 +67,8 @@ export function ContactBlok() {
 
 Alle twaalf templates uit deze stijlgids gebruiken één van twee vaste breedtes via tokens:
 
-- **Smal raster (`--rhs-layout-narrow`, `768 px`):** lees- en invoerpagina's (Inhoudspagina, Vraag en antwoord, Zoeken en lijsten, Nieuwsbericht, Document, Formulier, Agendapagina).
-- **Breed raster (`--rhs-layout-wide`, `1168 px`):** overzichtspagina's (Homepage, Themaoverzicht, Onderwerp, A tot Z, Organisatie, Foto-overzicht).
+- **Smal raster (`--rhs-size-content-narrow`, `768 px`):** lees- en invoerpagina's (Inhoudspagina, Vraag en antwoord, Zoeken en lijsten, Nieuwsbericht, Document, Formulier, Agendapagina).
+- **Breed raster (`--rhs-size-content-wide`, `1168 px`):** overzichtspagina's (Homepage, Themaoverzicht, Onderwerp, A tot Z, Organisatie, Foto-overzicht).
 
 ## Alle 36 componenttags op een rij
 
@@ -85,7 +85,7 @@ Standaard gebruikt de bibliotheek het fallback-lettertype (`Calibri, Verdana, Ar
 
 ```css
 :root {
-  --rhs-font-family: 'RijksSans', Calibri, Verdana, Arial, sans-serif;
+  --rhs-font-family-sans: 'RijksSans', Calibri, Verdana, Arial, sans-serif;
 }
 ```
 

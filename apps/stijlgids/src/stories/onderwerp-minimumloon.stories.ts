@@ -31,7 +31,7 @@ export const OnderwerpMinimumloon: StoryObj = {
         ></rhs-search-bar>
       </rhs-nav-bar>
 
-      <div style="max-width: var(--rhs-layout-wide); margin: 0 auto; padding: var(--rhs-space-md) var(--rhs-space-md) 0;">
+      <div style="max-width: var(--rhs-size-content-wide); margin: 0 auto; padding: var(--rhs-space-md) var(--rhs-space-md) 0;">
         <rhs-breadcrumbs label="Kruimelpad">
           <ol>
             <li><a href="#home">Home</a></li>
@@ -60,7 +60,7 @@ export const OnderwerpMinimumloon: StoryObj = {
       <main
         id="hoofdinhoud"
         tabindex="-1"
-        style="max-width: var(--rhs-layout-wide); margin: 0 auto; padding: var(--rhs-space-xl) var(--rhs-space-md); display: flex; flex-direction: column; gap: var(--rhs-space-xl);"
+        style="max-width: var(--rhs-size-content-wide); margin: 0 auto; padding: var(--rhs-space-xl) var(--rhs-space-md); display: flex; flex-direction: column; gap: var(--rhs-space-xl);"
       >
         <section aria-labelledby="subnav-kop">
           <rhs-heading id="subnav-kop" level="2" appearance="2">Direct naar</rhs-heading>

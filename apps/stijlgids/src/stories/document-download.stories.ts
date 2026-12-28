@@ -31,7 +31,7 @@ export const DocumentPagina: StoryObj = {
       <main
         id="hoofdinhoud"
         tabindex="-1"
-        style="max-width: var(--rhs-layout-narrow); margin: 0 auto; padding: var(--rhs-space-lg) var(--rhs-space-md) var(--rhs-space-2xl); display: flex; flex-direction: column; gap: var(--rhs-space-lg);"
+        style="max-width: var(--rhs-size-content-narrow); margin: 0 auto; padding: var(--rhs-space-lg) var(--rhs-space-md) var(--rhs-space-2xl); display: flex; flex-direction: column; gap: var(--rhs-space-lg);"
       >
         <rhs-breadcrumbs label="Kruimelpad">
           <ol>

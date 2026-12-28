@@ -31,7 +31,7 @@ export const OnderwerpenATotZ: StoryObj = {
       <main
         id="hoofdinhoud"
         tabindex="-1"
-        style="max-width: var(--rhs-layout-wide); margin: 0 auto; padding: var(--rhs-space-lg) var(--rhs-space-md) var(--rhs-space-2xl); display: flex; flex-direction: column; gap: var(--rhs-space-xl);"
+        style="max-width: var(--rhs-size-content-wide); margin: 0 auto; padding: var(--rhs-space-lg) var(--rhs-space-md) var(--rhs-space-2xl); display: flex; flex-direction: column; gap: var(--rhs-space-xl);"
       >
         <rhs-breadcrumbs label="Kruimelpad">
           <ol>
