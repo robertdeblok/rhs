@@ -1,0 +1,61 @@
+import { Meta, Canvas, ArgTypes, Source } from '@storybook/blocks';
+import * as CardGridStories from './rhs-card-grid.stories';
+
+<Meta of={CardGridStories} />
+
+# Kaartenraster (`<rhs-card-grid>`)
+
+Een responsief raster dat `<rhs-card>`-componenten automatisch in kolommen plaatst op basis van de beschikbare ruimte.
+
+## Werkend voorbeeld
+
+<Canvas of={CardGridStories.Standaard} />
+
+## Codevoorbeelden
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-card-grid column-width="medium">
+  <rhs-card href="#a" title="Onderwerp A"><p>Samenvatting A.</p></rhs-card>
+  <rhs-card href="#b" title="Onderwerp B"><p>Samenvatting B.</p></rhs-card>
+</rhs-card-grid>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsCardGrid, RhsCard } from '@rhs/react';
+
+export function Overzicht() {
+  return (
+    <RhsCardGrid columnWidth="medium">
+      <RhsCard href="#a" title="Onderwerp A"><p>Samenvatting A.</p></RhsCard>
+    </RhsCardGrid>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={CardGridStories} />
+
+## Varianten en toestanden
+
+Gebruik `column-width="small"`, `"medium"` of `"large"` om de minimale kolombreedte aan te passen. Op schermen van 320 px valt het raster automatisch terug naar één kolom zonder horizontale overflow.
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** om meerdere `<rhs-card>`-componenten uitgelijnd op gelijke hoogte te tonen.
+- **Niet gebruiken:** voor pure linklijsten; gebruik daarvoor `<rhs-link-groups>`.
+
+## Toegankelijkheid
+
+- Visuele volgorde volgt exact de DOM-volgorde voor toetsenbord- en schermlezergebruikers.
+
+## Herkomst
+
+- Visuele referentie: [Rijksoverheid.nl — Home](https://www.rijksoverheid.nl/).
+- Status: zelf gebouwd met design tokens uit `packages/tokens` (zie `docs/hergebruik.md`).

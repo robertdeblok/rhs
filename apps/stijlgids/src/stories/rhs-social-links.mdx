@@ -1,0 +1,63 @@
+import { Meta, Canvas, ArgTypes, Source } from '@storybook/blocks';
+import * as SocialStories from './rhs-social-links.stories';
+
+<Meta of={SocialStories} />
+
+# Sociale media (`<rhs-social-links>` en `<rhs-social-link>`)
+
+Verwijst bezoekers naar de officiële sociale-mediakanalen of RSS-feeds van een ministerie of organisatie.
+
+## Werkend voorbeeld
+
+<Canvas of={SocialStories.Standaard} />
+
+## Codevoorbeelden
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-social-links heading="Volg ons op sociale media">
+  <rhs-social-link network="linkedin" href="https://www.linkedin.com"></rhs-social-link>
+  <rhs-social-link network="youtube" href="https://www.youtube.com"></rhs-social-link>
+  <rhs-social-link network="rss" href="/rss">RSS-feed</rhs-social-link>
+</rhs-social-links>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsSocialLinks, RhsSocialLink } from '@rhs/react';
+
+export function Kanalen() {
+  return (
+    <RhsSocialLinks heading="Volg ons op sociale media">
+      <RhsSocialLink network="linkedin" href="https://www.linkedin.com" />
+      <RhsSocialLink network="rss" href="/rss">RSS-feed</RhsSocialLink>
+    </RhsSocialLinks>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={SocialStories} />
+
+## Varianten en toestanden
+
+Ondersteunde netwerken: `x`, `linkedin`, `youtube`, `instagram`, `facebook` en `rss`. Externe kanalen krijgen automatisch een extern-icoon en `(externe website)`.
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** op organisatiepagina's en de homepage om officiële kanalen aan te bieden.
+- **Niet gebruiken:** voor gewone redactionele links; gebruik daarvoor `<rhs-links-list>`.
+
+## Toegankelijkheid
+
+- Gerenderd als `<section>` met `role="list"` en `role="listitem"` per kanaal, met een klikoppervlak van minimaal 40 px hoog.
+
+## Herkomst
+
+- Visuele referentie: [Rijksoverheid.nl — Ministerie van Algemene Zaken](https://www.rijksoverheid.nl/ministeries/ministerie-van-algemene-zaken).
+- Status: zelf gebouwd met design tokens uit `packages/tokens` (zie `docs/hergebruik.md`).

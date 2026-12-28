@@ -1,0 +1,67 @@
+import { Meta, Canvas, ArgTypes, Source } from '@storybook/blocks';
+import * as HeroStories from './rhs-hero.stories';
+
+<Meta of={HeroStories} />
+
+# Hero (`<rhs-hero>`)
+
+Een hero-banner boven aan overzichtspagina's met een optionele achtergrondafbeelding en een voorgrondblok voor toptaken, tekst of attentie.
+
+## Werkend voorbeeld
+
+<Canvas of={HeroStories.Toptaken} />
+
+## Codevoorbeelden
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-hero height="high" block="top-tasks" image="/hero.jpg" image-alt="" credits="Beeld: Rijksoverheid">
+  <rhs-links-list heading="Veelbekeken" heading-level="2">
+    <ul>
+      <li><a href="/minimumloon">Bedragen minimumloon 2027</a></li>
+    </ul>
+  </rhs-links-list>
+</rhs-hero>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsHero, RhsLinksList } from '@rhs/react';
+
+export function StartHero() {
+  return (
+    <RhsHero height="high" block="top-tasks">
+      <RhsLinksList heading="Veelbekeken" headingLevel={2}>
+        <ul><li><a href="/minimumloon">Bedragen minimumloon 2027</a></li></ul>
+      </RhsLinksList>
+    </RhsHero>
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={HeroStories} />
+
+## Varianten en toestanden
+
+<Canvas of={HeroStories.Attentieblok} />
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** op de homepage, onderwerppagina's en organisatiepagina's voor toptaken of uitgelichte introductie.
+- **Niet gebruiken:** op smalle leespagina's waar direct de inhoud begint.
+
+## Toegankelijkheid
+
+- De voorgrondtekst staat altijd op een dekkend vlak met hoog contrast (WCAG AA), onafhankelijk van de achtergrondafbeelding.
+- Laat `image-alt` leeg wanneer de achtergrondafbeelding puur decoratief is.
+
+## Herkomst
+
+- Visuele referentie: [Rijksoverheid.nl — Home](https://www.rijksoverheid.nl/).
+- Status: zelf gebouwd met design tokens uit `packages/tokens` (zie `docs/hergebruik.md`).

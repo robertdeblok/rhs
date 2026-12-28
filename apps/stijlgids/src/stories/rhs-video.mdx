@@ -1,0 +1,69 @@
+import { Meta, Canvas, ArgTypes, Source } from '@storybook/blocks';
+import * as VideoStories from './rhs-video.stories';
+
+<Meta of={VideoStories} />
+
+# Video (`<rhs-video>`)
+
+Een toegankelijke videospeler op basis van native `<video>` met ondersteuning voor ondertiteling (`.vtt`), audiodescriptie en een uitklapbaar transcript.
+
+## Werkend voorbeeld
+
+<Canvas of={VideoStories.Standaard} />
+
+## Codevoorbeelden
+
+### HTML
+
+<Source
+  language="html"
+  code={`<rhs-video
+  src="/media/uitleg.mp4"
+  poster="/media/poster.jpg"
+  title="Uitleg over het wettelijk minimumuurloon"
+  captions="/media/uitleg.vtt"
+  audio-description="/media/uitleg-ad.mp4"
+  transcript="Voice-over: ..."
+></rhs-video>`}
+/>
+
+### React
+
+<Source
+  language="tsx"
+  code={`import { RhsVideo } from '@rhs/react';
+
+export function UitlegVideo() {
+  return (
+    <RhsVideo
+      src="/media/uitleg.mp4"
+      title="Uitleg over het wettelijk minimumuurloon"
+      captions="/media/uitleg.vtt"
+      transcript="Voice-over: ..."
+    />
+  );
+}`}
+/>
+
+## Attributen (automatisch uit Custom Elements Manifest)
+
+<ArgTypes of={VideoStories} />
+
+## Varianten en toestanden
+
+Optionele links naar audiodescriptie en een uitklapbaar transcript verschijnen automatisch zodra de bijbehorende attributen zijn ingevuld.
+
+## Wanneer wel en niet gebruiken
+
+- **Wel gebruiken:** voor uitlegvideo's en toespraken op inhouds- of vraag-en-antwoordpagina's.
+- **Niet gebruiken:** voor stilstaand beeld; gebruik daarvoor `<rhs-image>`.
+
+## Toegankelijkheid
+
+- Native `<video controls>` biedt standaard toetsenbordbediening en schermlezerondersteuning.
+- Lever altijd ondertiteling (`captions`) en een uitgeschreven tekst (`transcript`) mee voor WCAG 2.2 AA.
+
+## Herkomst
+
+- Visuele referentie: [Rijksoverheid.nl — Ministerraad](https://www.rijksoverheid.nl/).
+- Status: zelf gebouwd met design tokens uit `packages/tokens` (zie `docs/hergebruik.md`).

@@ -6,10 +6,13 @@ import {
   RhsBackToTop as RhsBackToTopElement,
   RhsBreadcrumbs as RhsBreadcrumbsElement,
   RhsButton as RhsButtonElement,
+  RhsCard as RhsCardElement,
+  RhsCardGrid as RhsCardGridElement,
   RhsDownload as RhsDownloadElement,
   RhsFooter as RhsFooterElement,
   RhsHeader as RhsHeaderElement,
   RhsHeading as RhsHeadingElement,
+  RhsHero as RhsHeroElement,
   RhsIcon as RhsIconElement,
   RhsImage as RhsImageElement,
   RhsLink as RhsLinkElement,
@@ -24,7 +27,12 @@ import {
   RhsRelated as RhsRelatedElement,
   RhsRichText as RhsRichTextElement,
   RhsSearchBar as RhsSearchBarElement,
+  RhsSocialLink as RhsSocialLinkElement,
+  RhsSocialLinks as RhsSocialLinksElement,
   RhsTable as RhsTableElement,
+  RhsTimeline as RhsTimelineElement,
+  RhsTimelineItem as RhsTimelineItemElement,
+  RhsVideo as RhsVideoElement,
 } from '@rhs/components';
 
 export const RhsButton = createComponent({
@@ -182,6 +190,60 @@ export const RhsPagination = createComponent({
   events: {
     onRhsPageChange: 'rhs-page-change' as EventName<CustomEvent<{ page: number }>>,
   },
+});
+
+export const RhsCard = createComponent({
+  tagName: 'rhs-card',
+  elementClass: RhsCardElement,
+  react: React,
+});
+
+export const RhsCardGrid = createComponent({
+  tagName: 'rhs-card-grid',
+  elementClass: RhsCardGridElement,
+  react: React,
+});
+
+export const RhsHero = createComponent({
+  tagName: 'rhs-hero',
+  elementClass: RhsHeroElement,
+  react: React,
+});
+
+export const RhsTimeline = createComponent({
+  tagName: 'rhs-timeline',
+  elementClass: RhsTimelineElement,
+  react: React,
+  events: {
+    onRhsToggleAll: 'rhs-toggle-all' as EventName<CustomEvent<{ open: boolean }>>,
+  },
+});
+
+export const RhsTimelineItem = createComponent({
+  tagName: 'rhs-timeline-item',
+  elementClass: RhsTimelineItemElement,
+  react: React,
+  events: {
+    onRhsToggle: 'rhs-toggle' as EventName<CustomEvent<{ open: boolean; title: string }>>,
+  },
+});
+
+export const RhsVideo = createComponent({
+  tagName: 'rhs-video',
+  elementClass: RhsVideoElement,
+  react: React,
+});
+
+export const RhsSocialLinks = createComponent({
+  tagName: 'rhs-social-links',
+  elementClass: RhsSocialLinksElement,
+  react: React,
+});
+
+export const RhsSocialLink = createComponent({
+  tagName: 'rhs-social-link',
+  elementClass: RhsSocialLinkElement,
+  react: React,
 });
 
 export type {
