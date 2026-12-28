@@ -32,26 +32,25 @@ export const OrganisatieAlgemeneZaken: StoryObj = {
         ></rhs-search-bar>
       </rhs-nav-bar>
 
-      <rhs-hero
-        height="high"
-        image=${ORG_HERO}
-        image-alt="Illustratief beeld bij het Ministerie van Algemene Zaken"
-        block="text"
-      >
-        <rhs-heading level="1" appearance="1">Ministerie van Algemene Zaken</rhs-heading>
-        <rhs-rich-text size="large">
-          <p>
-            Het ministerie van Algemene Zaken ondersteunt de minister-president bij het algemeen
-            regeringsbeleid en verzorgt de overheidscommunicatie.
-          </p>
-        </rhs-rich-text>
-      </rhs-hero>
+      <main id="hoofdinhoud" tabindex="-1">
+        <rhs-hero
+          height="high"
+          image=${ORG_HERO}
+          image-alt="Illustratief beeld bij het Ministerie van Algemene Zaken"
+          block="text"
+        >
+          <rhs-heading level="1" appearance="1">Ministerie van Algemene Zaken</rhs-heading>
+          <rhs-rich-text size="large">
+            <p>
+              Het ministerie van Algemene Zaken ondersteunt de minister-president bij het algemeen
+              regeringsbeleid en verzorgt de overheidscommunicatie.
+            </p>
+          </rhs-rich-text>
+        </rhs-hero>
 
-      <main
-        id="hoofdinhoud"
-        tabindex="-1"
-        style="max-width: var(--rhs-size-content-wide); margin: 0 auto; padding: var(--rhs-space-xl) var(--rhs-space-md); display: flex; flex-direction: column; gap: var(--rhs-space-xl);"
-      >
+        <div
+          style="max-width: var(--rhs-size-content-wide); margin: 0 auto; padding: var(--rhs-space-xl) var(--rhs-space-md); display: flex; flex-direction: column; gap: var(--rhs-space-xl);"
+        >
         <rhs-breadcrumbs label="Kruimelpad">
           <ol>
             <li><a href="#home">Home</a></li>
@@ -115,8 +114,9 @@ export const OrganisatieAlgemeneZaken: StoryObj = {
           <rhs-social-link network="rss" href="https://www.rijksoverheid.nl/rss"></rhs-social-link>
         </rhs-social-links>
 
-        <div style="display: flex; justify-content: flex-end;">
-          <rhs-back-to-top target="#top"></rhs-back-to-top>
+          <div style="display: flex; justify-content: flex-end;">
+            <rhs-back-to-top target="#top"></rhs-back-to-top>
+          </div>
         </div>
       </main>
 

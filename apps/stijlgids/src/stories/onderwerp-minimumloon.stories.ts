@@ -42,26 +42,25 @@ export const OnderwerpMinimumloon: StoryObj = {
         </rhs-breadcrumbs>
       </div>
 
-      <rhs-hero
-        height="low"
-        image=${HERO_SVG}
-        image-alt="Illustratief beeld bij het onderwerp minimumloon"
-        block="text"
-      >
-        <rhs-heading level="1" appearance="1">Minimumloon</rhs-heading>
-        <rhs-rich-text size="large">
-          <p>
-            Iedereen van 15 jaar en ouder die werkt heeft recht op ten minste het wettelijk
-            minimumuurloon. De overheid past de bedragen elk half jaar aan.
-          </p>
-        </rhs-rich-text>
-      </rhs-hero>
+      <main id="hoofdinhoud" tabindex="-1">
+        <rhs-hero
+          height="low"
+          image=${HERO_SVG}
+          image-alt="Illustratief beeld bij het onderwerp minimumloon"
+          block="text"
+        >
+          <rhs-heading level="1" appearance="1">Minimumloon</rhs-heading>
+          <rhs-rich-text size="large">
+            <p>
+              Iedereen van 15 jaar en ouder die werkt heeft recht op ten minste het wettelijk
+              minimumuurloon. De overheid past de bedragen elk half jaar aan.
+            </p>
+          </rhs-rich-text>
+        </rhs-hero>
 
-      <main
-        id="hoofdinhoud"
-        tabindex="-1"
-        style="max-width: var(--rhs-size-content-wide); margin: 0 auto; padding: var(--rhs-space-xl) var(--rhs-space-md); display: flex; flex-direction: column; gap: var(--rhs-space-xl);"
-      >
+        <div
+          style="max-width: var(--rhs-size-content-wide); margin: 0 auto; padding: var(--rhs-space-xl) var(--rhs-space-md); display: flex; flex-direction: column; gap: var(--rhs-space-xl);"
+        >
         <section aria-labelledby="subnav-kop">
           <rhs-heading id="subnav-kop" level="2" appearance="2">Direct naar</rhs-heading>
           <rhs-menu prominent>
@@ -121,8 +120,9 @@ export const OnderwerpMinimumloon: StoryObj = {
           </ul>
         </rhs-links-list>
 
-        <div style="display: flex; justify-content: flex-end;">
-          <rhs-back-to-top target="#top"></rhs-back-to-top>
+          <div style="display: flex; justify-content: flex-end;">
+            <rhs-back-to-top target="#top"></rhs-back-to-top>
+          </div>
         </div>
       </main>
 
