@@ -2,6 +2,34 @@ import type { Meta, StoryObj } from '@storybook/web-components';
 import { html } from 'lit';
 import '@rhs/components';
 
+const makeSamplePdf = (title: string): string => {
+  const safe = title.replace(/[()\\]/g, '');
+  const pdf = `%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
+4 0 obj << /Length ${safe.length + 44} >> stream
+BT /F1 14 Tf 50 760 Td (${safe}) Tj ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000360 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+430
+%%EOF`;
+  return `data:application/pdf;charset=utf-8,${encodeURIComponent(pdf)}`;
+};
+
+const PDF_NL = makeSamplePdf('Voorbeeldformulier toestemming reizen met minderjarige (NL) - RHS Stijlgids');
+const PDF_EN = makeSamplePdf('Sample consent letter for minors travelling abroad (EN) - RHS Style Guide');
+
 const meta: Meta = {
   title: 'Templates/Document (Fase 4)',
   parameters: { layout: 'fullscreen' },
@@ -60,7 +88,7 @@ export const DocumentPagina: StoryObj = {
         </rhs-rich-text>
 
         <rhs-download
-          href="#download-pdf"
+          href=${PDF_NL}
           title="Toestemming reizen met minderjarige naar het buitenland (Nederlands)"
           type="Formulier"
           date="15 oktober 2026"
@@ -70,7 +98,7 @@ export const DocumentPagina: StoryObj = {
         ></rhs-download>
 
         <rhs-download
-          href="#download-en-pdf"
+          href=${PDF_EN}
           title="Consent letter for minors travelling abroad (Engels)"
           type="Formulier"
           date="15 oktober 2026"
