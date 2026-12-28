@@ -98,6 +98,18 @@ const FASE_3B_STORIES = [
   'templates-contactformulier-fase-3--contactformulier',
 ];
 
+const FASE_4_STORIES = [
+  'templates-onderwerp-minimumloon-fase-4--onderwerp-minimumloon',
+  'templates-vraag-en-antwoord-fase-4--vraag-en-antwoord',
+  'templates-a-tot-z-en-sitemap-fase-4--onderwerpen-a-tot-z',
+  'templates-zoeken-en-lijsten-fase-4--nieuws-overzicht',
+  'templates-nieuwsbericht-fase-4--nieuwsbericht',
+  'templates-document-fase-4--document-pagina',
+  'templates-organisatie-fase-4--organisatie-algemene-zaken',
+  'templates-foto-overzicht-fase-4--foto-overzicht-bewindspersonen',
+  'templates-agendapagina-ministerraad-fase-4--agenda-ministerraad',
+];
+
 test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
   test('bevat noindex meta-tag en zichtbare niet-officiële disclaimer', async ({ page }) => {
     await page.goto('/');
@@ -119,6 +131,7 @@ test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
     ...FASE_2B_STORIES,
     ...FASE_3A_STORIES,
     ...FASE_3B_STORIES,
+    ...FASE_4_STORIES,
   ]) {
     test(`axe-core WCAG 2.2 AA zonder overtredingen: ${storyId}`, async ({ page }) => {
       await page.goto(`/iframe.html?id=${storyId}&viewMode=story`);

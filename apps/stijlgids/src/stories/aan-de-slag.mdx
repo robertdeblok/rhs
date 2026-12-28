@@ -4,20 +4,23 @@ import { Meta } from '@storybook/blocks';
 
 # Componentenbibliotheek Rijksoverheid.nl (RHS)
 
-> **Let op — geen officiële Rijksoverheid-website:** deze stijlgids is een technische componentenbibliotheek en documentatieomgeving voor ontwikkelaars en ontwerpers. Deze site bevat geen officiële overheidsinformatie en wordt uitgesloten van zoekmachines (`noindex, nofollow`).
+> **Let op — geen officiële Rijksoverheid-website:** deze stijlgids is een technische componentenbibliotheek en documentatieomgeving voor ontwikkelaars, ontwerpers en redacteuren. Deze site bevat geen officiële overheidsinformatie en wordt uitgesloten van zoekmachines (`noindex, nofollow`).
 
-Met deze bibliotheek roep je bouwstenen van Rijksoverheid.nl direct aan als herbruikbare HTML-tags (Web Components) of React-componenten, opgebouwd uit één set design tokens (`@rhs/tokens`).
+Met deze bibliotheek roep je alle **36 bouwstenen** van Rijksoverheid.nl rechtstreeks aan als herbruikbare HTML-tags (Lit Web Components) of React-componenten (`@rhs/react`), opgebouwd uit één centrale set design tokens (`@rhs/tokens`).
 
-## Fase 0 — Fundament
+## Snel starten
 
-In Fase 0 zijn het fundament en twee proefcomponenten opgeleverd:
+### 1. Installeren
 
-- **Basis:** `<rhs-button>` (Knop)
-- **Inhoud:** `<rhs-table>` (Tabel)
+```bash
+pnpm add @rhs/tokens @rhs/components
+# Voor React-projecten ook:
+pnpm add @rhs/react
+```
 
-## Installatie en gebruik
+### 2. Gebruik in HTML (elk framework of CMS)
 
-### HTML (elk framework of CMS)
+Laad de design tokens CSS en registreer de Web Components eenmalig:
 
 ```html
 <link rel="stylesheet" href="@rhs/tokens/tokens.css" />
@@ -25,27 +28,70 @@ In Fase 0 zijn het fundament en twee proefcomponenten opgeleverd:
   import '@rhs/components';
 </script>
 
-<rhs-button variant="cta" size="medium">Aanvraag starten</rhs-button>
+<rhs-header organisation="Rijksoverheid" skip-target="#hoofdinhoud"></rhs-header>
+<rhs-nav-bar page-title="Minimumloon"></rhs-nav-bar>
+
+<main id="hoofdinhoud" style="max-width: var(--rhs-size-content-narrow); margin: 0 auto;">
+  <rhs-heading level="1" appearance="1">Bedragen minimumloon</rhs-heading>
+  <rhs-rich-text variant="important" size="large">
+    <p>Inleiding op de inhoudspagina.</p>
+  </rhs-rich-text>
+  <rhs-button variant="cta" size="medium" href="/berekenen">Minimumloon berekenen</rhs-button>
+  <rhs-feedback></rhs-feedback>
+</main>
+
+<rhs-footer payoff="De Rijksoverheid. Voor Nederland"></rhs-footer>
 ```
 
-### React
+### 3. Gebruik in React (`@rhs/react`)
+
+Alle 36 tags zijn beschikbaar als getypeerde React-componenten met `onRhs*` event handlers:
 
 ```tsx
 import '@rhs/tokens/tokens.css';
-import { RhsButton } from '@rhs/react';
+import { RhsButton, RhsFeedback, RhsHeading, RhsTextInput } from '@rhs/react';
 
-export function Voorbeeld() {
+export function ContactBlok() {
   return (
-    <RhsButton variant="cta" size="medium" onRhsClick={() => console.log('Geklikt')}>
-      Aanvraag starten
-    </RhsButton>
+    <form>
+      <RhsHeading level={1} appearance={1}>Stel uw vraag</RhsHeading>
+      <RhsTextInput label="Uw e-mailadres" name="email" type="email" required />
+      <RhsButton variant="cta" type="submit">Versturen</RhsButton>
+      <RhsFeedback onRhsFeedback={(e) => console.log(e.detail.answer)} />
+    </form>
   );
 }
 ```
 
-## Principes
+## Twee paginarasters
 
-- **Native HTML als basis:** `<rhs-button>` gebruikt een echte `<button>` of `<a>`; `<rhs-table>` gebruikt een echte `<table>` die ook zonder JavaScript leesbaar blijft.
-- **Alleen design tokens:** geen losse kleurcodes of pixelmaten in componenten.
-- **Ongeldige attributen:** vallen terug op de standaardwaarde met een waarschuwing tijdens ontwikkeling.
-- **Toegankelijkheid:** WCAG 2.2 AA, toetsenbordbediening, zichtbare focusrand en automatische `axe-core`-controle.
+Alle twaalf templates uit deze stijlgids gebruiken één van twee vaste breedtes via tokens:
+
+- **Smal raster (`--rhs-size-content-narrow`, `768 px`):** lees- en invoerpagina's (Inhoudspagina, Vraag en antwoord, Zoeken en lijsten, Nieuwsbericht, Document, Formulier, Agendapagina).
+- **Breed raster (`--rhs-size-content-wide`, `1168 px`):** overzichtspagina's (Homepage, Themaoverzicht, Onderwerp, A tot Z, Organisatie, Foto-overzicht).
+
+## Alle 36 componenttags op een rij
+
+| Categorie | Tags |
+| --- | --- |
+| **Basis (6)** | `<rhs-button>`, `<rhs-link>`, `<rhs-icon>`, `<rhs-heading>`, `<rhs-rich-text>`, `<rhs-meta-data>` |
+| **Navigatie en paginakader (14)** | `<rhs-header>`, `<rhs-nav-bar>`, `<rhs-breadcrumbs>`, `<rhs-search-bar>`, `<rhs-menu>`, `<rhs-menu-item>`, `<rhs-links-list>`, `<rhs-link-groups>`, `<rhs-related>`, `<rhs-pagination>`, `<rhs-social-links>`, `<rhs-social-link>`, `<rhs-back-to-top>`, `<rhs-footer>` |
+| **Inhoud (11)** | `<rhs-table>`, `<rhs-accordion>`, `<rhs-accordion-item>`, `<rhs-timeline>`, `<rhs-timeline-item>`, `<rhs-card>`, `<rhs-card-grid>`, `<rhs-hero>`, `<rhs-image>`, `<rhs-video>`, `<rhs-download>`, `<rhs-notification>` |
+| **Formulieren (5)** | `<rhs-text-input>`, `<rhs-text-area>`, `<rhs-radio-group>`, `<rhs-checkbox-group>`, `<rhs-feedback>` |
+
+## Lettertype RijksSans activeren
+
+Standaard gebruikt de bibliotheek het fallback-lettertype (`Calibri, Verdana, Arial, sans-serif`) omdat RijksSans gelicentieerd is en niet in de repository staat. Zodra een applicatie de officiële RijksSans `@font-face` laadt, activeer je het lettertype met één CSS-token:
+
+```css
+:root {
+  --rhs-font-family-sans: 'RijksSans', Calibri, Verdana, Arial, sans-serif;
+}
+```
+
+## Spelregels en toegankelijkheid
+
+- **Native HTML als basis:** echte `<button>`, `<a>`, `<table>`, `<details>`, `<fieldset>`, `<input>` en `<video>`.
+- **Alleen design tokens:** geen losse hex-kleuren of pixelmaten in component-CSS.
+- **Ongeldige attributen:** vallen terug op de standaardwaarde met een Nederlandse ontwikkelwaarschuwing via `warnDev()`.
+- **WCAG 2.2 AA:** alle componenten en templates worden automatisch getoetst met Playwright en `axe-core` (0 overtredingen), inclusief 320 px-weergave en zichtbare toetsenbordfocus.
