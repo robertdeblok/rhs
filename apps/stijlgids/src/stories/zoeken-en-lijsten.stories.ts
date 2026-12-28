@@ -91,6 +91,8 @@ export const NieuwsOverzicht: StoryObj = {
         e.preventDefault();
         currentPage = e.detail.page;
         update();
+        const heading = container.querySelector<HTMLElement>('#resultaten-kop');
+        heading?.focus();
       };
 
       render(
@@ -158,7 +160,7 @@ export const NieuwsOverzicht: StoryObj = {
                 aria-live="polite"
                 style="display: flex; flex-direction: column; gap: var(--rhs-space-md);"
               >
-                <rhs-heading id="resultaten-kop" level="2" appearance="3">
+                <rhs-heading id="resultaten-kop" tabindex="-1" level="2" appearance="3">
                   ${filtered.length} resultaten gevonden (pagina ${currentPage} van ${totalPages})
                 </rhs-heading>
 
