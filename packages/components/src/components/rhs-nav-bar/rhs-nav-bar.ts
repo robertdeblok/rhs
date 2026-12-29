@@ -27,7 +27,7 @@ export class RhsNavBar extends LitElement {
     .rhs-nav-bar {
       background-color: var(--rhs-color-brand);
       color: var(--rhs-color-text-inverse);
-      border-bottom-right-radius: var(--rhs-radius-brand-corner);
+      border-top-right-radius: var(--rhs-radius-brand-corner);
     }
 
     .rhs-nav-bar__inner {

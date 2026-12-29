@@ -1,17 +1,15 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { warnDev } from '../../utils/warn.js';
+import { RHS_HEADER_LOGO_SRC } from './logo-data.js';
 
 /**
- * Header met neutraal rijkslogo-vlak, organisatienaam en skiplink.
- *
- * Het officiële rijkslogo is bewust vervangen door een neutraal kleurvlak
- * totdat het gelicentieerde bestand wordt aangeleverd.
+ * Header met gecentreerd rijkslogo, aanpasbare organisatienaam en skiplink.
  *
  * @element rhs-header
  * @slot - Optionele extra navigatie- of hulplinks aan de rechterzijde van de header.
  * @csspart header - Het buitenste `<header>`-element.
- * @csspart brand - De link met logo-vlak en organisatienaam.
+ * @csspart brand - De link met logo en organisatienaam.
  * @csspart skip - De skiplink naar de hoofdinhoud.
  */
 @customElement('rhs-header')
@@ -42,7 +40,6 @@ export class RhsHeader extends LitElement {
 
     .rhs-header {
       position: relative;
-      border-bottom: var(--rhs-border-width-thin) solid var(--rhs-color-border-subtle);
       background-color: var(--rhs-color-surface);
     }
 
@@ -76,18 +73,21 @@ export class RhsHeader extends LitElement {
     .rhs-header__inner {
       max-width: var(--rhs-size-content-wide);
       margin: 0 auto;
-      padding: 0 var(--rhs-space-lg) var(--rhs-space-lg);
+      padding: 0 var(--rhs-space-lg) var(--rhs-space-xl);
+      position: relative;
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: var(--rhs-space-lg);
+      gap: var(--rhs-space-md);
     }
 
     .rhs-header__brand {
       display: inline-flex;
-      align-items: flex-end;
+      align-items: flex-start;
       gap: var(--rhs-space-md);
+      margin-left: calc(50% - var(--rhs-size-logo-mark-width) / 2);
+      max-width: calc(50% + var(--rhs-size-logo-mark-width) / 2);
       color: var(--rhs-color-text);
       text-decoration: none;
       min-width: 0;
@@ -103,24 +103,24 @@ export class RhsHeader extends LitElement {
     }
 
     .rhs-header__mark {
-      display: inline-block;
+      display: block;
       flex-shrink: 0;
       width: var(--rhs-size-logo-mark-width);
       height: var(--rhs-size-logo-mark-height);
-      background-color: var(--rhs-color-brand);
+      object-fit: contain;
     }
 
     .rhs-header__titles {
       display: flex;
       flex-direction: column;
-      padding-bottom: var(--rhs-space-xs);
+      padding-top: var(--rhs-space-3xl);
       min-width: 0;
     }
 
     .rhs-header__org {
-      font-size: var(--rhs-font-size-lg);
-      line-height: var(--rhs-font-line-height-lg);
-      font-weight: var(--rhs-font-weight-bold);
+      font-size: var(--rhs-font-size-base);
+      line-height: var(--rhs-font-line-height-sm);
+      font-weight: var(--rhs-font-weight-semibold);
       color: var(--rhs-color-brand);
     }
 
@@ -128,7 +128,7 @@ export class RhsHeader extends LitElement {
       font-size: var(--rhs-font-size-sm);
       line-height: var(--rhs-font-line-height-sm);
       font-weight: var(--rhs-font-weight-regular);
-      color: var(--rhs-color-text-muted);
+      color: var(--rhs-color-brand);
     }
 
     .rhs-header__utility {
@@ -137,6 +137,10 @@ export class RhsHeader extends LitElement {
       align-items: center;
       gap: var(--rhs-space-md);
       padding-top: var(--rhs-space-sm);
+    }
+
+    .rhs-header__utility:empty {
+      display: none;
     }
   `;
 
@@ -169,7 +173,12 @@ export class RhsHeader extends LitElement {
         </a>
         <div class="rhs-header__inner">
           <a part="brand" class="rhs-header__brand" href=${this.safeHomeHref}>
-            <span class="rhs-header__mark" aria-hidden="true"></span>
+            <img
+              class="rhs-header__mark"
+              src=${RHS_HEADER_LOGO_SRC}
+              alt=""
+              aria-hidden="true"
+            />
             <span class="rhs-header__titles">
               <span class="rhs-header__org">${org}</span>
               ${subOrg ? html`<span class="rhs-header__sub-org">${subOrg}</span>` : nothing}
