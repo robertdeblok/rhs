@@ -8,7 +8,7 @@ describe('rhs-header', () => {
     vi.restoreAllMocks();
   });
 
-  it('rendert een <header>, skiplink en neutraal logo-vlak met organisatie', async () => {
+  it('rendert een <header>, skiplink en logo-afbeelding met aanpasbare organisatie', async () => {
     const el = document.createElement('rhs-header') as RhsHeader;
     el.organisation = 'Rijksoverheid';
     el.subOrganisation = 'Ministerie van Sociale Zaken en Werkgelegenheid';
@@ -20,9 +20,11 @@ describe('rhs-header', () => {
     const header = el.shadowRoot?.querySelector('header');
     const skip = el.shadowRoot?.querySelector<HTMLAnchorElement>('.rhs-header__skip');
     const brand = el.shadowRoot?.querySelector<HTMLAnchorElement>('.rhs-header__brand');
+    const mark = el.shadowRoot?.querySelector<HTMLImageElement>('img.rhs-header__mark');
     expect(header).not.toBeNull();
     expect(skip?.getAttribute('href')).toBe('#inhoud');
     expect(brand?.getAttribute('href')).toBe('/home');
+    expect(mark?.getAttribute('src')).toMatch(/^data:image\/png;base64,/);
     expect(el.shadowRoot?.textContent).toContain('Rijksoverheid');
     expect(el.shadowRoot?.textContent).toContain('Ministerie van Sociale Zaken en Werkgelegenheid');
   });

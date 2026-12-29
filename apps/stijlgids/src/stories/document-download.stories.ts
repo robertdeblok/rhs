@@ -31,7 +31,7 @@ const PDF_NL = makeSamplePdf('Voorbeeldformulier toestemming reizen met minderja
 const PDF_EN = makeSamplePdf('Sample consent letter for minors travelling abroad (EN) - RHS Style Guide');
 
 const meta: Meta = {
-  title: 'Templates/Document (Fase 4)',
+  title: 'Templates/Document',
   parameters: { layout: 'fullscreen' },
 };
 

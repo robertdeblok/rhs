@@ -12,6 +12,7 @@
     "@rhs/components": "workspace:*",
     "@rhs/react": "workspace:*",
     "@rhs/tokens": "workspace:*",
+    "@rijkshuisstijl-community/font": "^1.1.7",
     "lit": "^3.3.0"
   },
   "devDependencies": {
@@ -22,9 +23,9 @@
     "@storybook/theming": "^8.6.12",
     "@storybook/web-components": "^8.6.12",
     "@storybook/web-components-vite": "^8.6.12",
+    "@types/react": "^19.1.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "@types/react": "^19.1.2",
     "storybook": "^8.6.12",
     "typescript": "^5.8.3",
     "vite": "^6.3.2"

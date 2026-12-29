@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/web-components';
 import { html } from 'lit';
 
 const meta: Meta = {
-  title: 'Templates/Inhoudspagina minimumloon (Fase 1)',
+  title: 'Templates/Inhoudspagina minimumloon',
   parameters: {
     layout: 'padded',
   },
@@ -29,7 +29,7 @@ export const MinimumloonInhoudspagina: Story = {
 
       <rhs-notification type="information" heading="Let op: voorbeeldtabel voor de stijlgids">
         <p style="margin: 0;">
-          Deze pagina is samengesteld met uitsluitend Fase 0- en Fase 1-componenten uit de RHS-bibliotheek
+          Deze pagina is samengesteld met uitsluitend componenten uit de RHS-bibliotheek
           (zonder paginakader en feedbackvraag).
         </p>
       </rhs-notification>

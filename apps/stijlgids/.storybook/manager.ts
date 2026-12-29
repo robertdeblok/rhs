@@ -15,7 +15,7 @@ const rhsTheme = create({
   barTextColor: '#0f172a',
   barSelectedColor: '#154273',
   barHoverColor: '#01689b',
-  fontBase: "'Calibri', 'Verdana', 'Arial', sans-serif",
+  fontBase: "'Fira Sans', 'Calibri', 'Verdana', 'Arial', sans-serif",
   fontCode: "'Consolas', 'Menlo', 'Monaco', monospace",
 });
 

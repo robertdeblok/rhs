@@ -6,7 +6,7 @@ const ORG_HERO =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400'><rect width='1200' height='400' fill='%23154273'/><rect x='0' y='260' width='1200' height='140' fill='%2301689b' opacity='0.5'/></svg>";
 
 const meta: Meta = {
-  title: 'Templates/Organisatie (Fase 4)',
+  title: 'Templates/Organisatie',
   parameters: { layout: 'fullscreen' },
 };
 

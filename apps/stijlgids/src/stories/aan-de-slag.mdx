@@ -79,13 +79,13 @@ Alle twaalf templates uit deze stijlgids gebruiken één van twee vaste breedtes
 | **Inhoud (11)** | `<rhs-table>`, `<rhs-accordion>`, `<rhs-accordion-item>`, `<rhs-timeline>`, `<rhs-timeline-item>`, `<rhs-card>`, `<rhs-card-grid>`, `<rhs-hero>`, `<rhs-image>`, `<rhs-video>`, `<rhs-download>`, `<rhs-notification>` |
 | **Formulieren (5)** | `<rhs-text-input>`, `<rhs-text-area>`, `<rhs-radio-group>`, `<rhs-checkbox-group>`, `<rhs-feedback>` |
 
-## Lettertype RijksSans activeren
+## Lettertype (`@rijkshuisstijl-community/font` en RijksSans)
 
-Standaard gebruikt de bibliotheek het fallback-lettertype (`Calibri, Verdana, Arial, sans-serif`) omdat RijksSans gelicentieerd is en niet in de repository staat. Zodra een applicatie de officiële RijksSans `@font-face` laadt, activeer je het lettertype met één CSS-token:
+Standaard gebruikt de bibliotheek **Fira Sans** via `@rijkshuisstijl-community/font` (het open-source alternatief van de Rijkshuisstijl Community, met fallback `Calibri, Verdana, Arial, sans-serif`) omdat RijksSans gelicentieerd is en niet in de repository staat. Zodra een applicatie de officiële RijksSans `@font-face` laadt, activeer je het lettertype met één CSS-token:
 
 ```css
 :root {
-  --rhs-font-family-sans: 'RijksSans', Calibri, Verdana, Arial, sans-serif;
+  --rhs-font-family-sans: 'RijksSans', 'Fira Sans', Calibri, Verdana, Arial, sans-serif;
 }
 ```
 

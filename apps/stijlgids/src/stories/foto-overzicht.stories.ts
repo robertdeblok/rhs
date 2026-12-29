@@ -9,7 +9,7 @@ const PORTRAIT_B =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23e5f0f9'/><circle cx='200' cy='115' r='48' fill='%2301689b' opacity='0.35'/><path d='M110 270 C110 205 290 205 290 270' fill='%2301689b' opacity='0.35'/></svg>";
 
 const meta: Meta = {
-  title: 'Templates/Foto-overzicht (Fase 4)',
+  title: 'Templates/Foto-overzicht',
   parameters: { layout: 'fullscreen' },
 };
 

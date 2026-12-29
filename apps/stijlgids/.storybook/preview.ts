@@ -1,5 +1,6 @@
 import { setCustomElementsManifest, type Preview } from '@storybook/web-components';
 import { html } from 'lit';
+import '@rijkshuisstijl-community/font/dist/index.css';
 import '@rhs/tokens/tokens.css';
 import '@rhs/components';
 import customElements from '../../../packages/components/dist/custom-elements.json';

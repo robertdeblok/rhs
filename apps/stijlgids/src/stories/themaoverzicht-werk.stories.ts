@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/web-components';
 import { html } from 'lit';
 
 const meta: Meta = {
-  title: 'Templates/Themaoverzicht Werk (Fase 2)',
+  title: 'Templates/Themaoverzicht Werk',
   parameters: {
     layout: 'fullscreen',
   },
@@ -12,7 +12,7 @@ export default meta;
 type Story = StoryObj;
 
 /**
- * Volledig themaoverzicht ("Werk") opgebouwd uit uitsluitend RHS-componenten uit Fase 0, 1 en 2,
+ * Volledig themaoverzicht ("Werk") opgebouwd uit uitsluitend RHS-componenten,
  * in het brede raster (`1168px`).
  */
 export const ThemaoverzichtWerk: Story = {
