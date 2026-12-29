@@ -3,9 +3,12 @@ import { html } from 'lit';
 
 interface RhsHeaderArgs {
   organisation: string;
-  subOrganisation: string;
-  homeHref: string;
-  skipTarget: string;
+  'sub-organisation': string;
+  'home-href': string;
+  'skip-target': string;
+  subOrganisation?: string;
+  homeHref?: string;
+  skipTarget?: string;
 }
 
 const meta: Meta<RhsHeaderArgs> = {
@@ -13,22 +16,25 @@ const meta: Meta<RhsHeaderArgs> = {
   component: 'rhs-header',
   argTypes: {
     organisation: { control: 'text' },
-    subOrganisation: { name: 'sub-organisation', control: 'text' },
-    homeHref: { name: 'home-href', control: 'text' },
-    skipTarget: { name: 'skip-target', control: 'text' },
+    'sub-organisation': { control: 'text' },
+    'home-href': { control: 'text' },
+    'skip-target': { control: 'text' },
+    subOrganisation: { table: { disable: true } },
+    homeHref: { table: { disable: true } },
+    skipTarget: { table: { disable: true } },
   },
   args: {
     organisation: 'Rijksoverheid',
-    subOrganisation: '',
-    homeHref: '#home',
-    skipTarget: '#main-content',
+    'sub-organisation': '',
+    'home-href': '#home',
+    'skip-target': '#main-content',
   },
   render: (args) => html`
     <rhs-header
       organisation=${args.organisation}
-      sub-organisation=${args.subOrganisation}
-      home-href=${args.homeHref}
-      skip-target=${args.skipTarget}
+      sub-organisation=${args['sub-organisation']}
+      home-href=${args['home-href']}
+      skip-target=${args['skip-target']}
     ></rhs-header>
     <div id="main-content" tabindex="-1" style="padding: var(--rhs-space-lg);">
       Hoofdinhoud (doel van de skiplink).
@@ -44,8 +50,8 @@ export const Standaard: Story = {};
 export const MetMinisterie: Story = {
   args: {
     organisation: 'Rijksoverheid',
-    subOrganisation: 'Ministerie van Sociale Zaken en Werkgelegenheid',
-    homeHref: '#home',
-    skipTarget: '#main-content',
+    'sub-organisation': 'Ministerie van Sociale Zaken en Werkgelegenheid',
+    'home-href': '#home',
+    'skip-target': '#main-content',
   },
 };
