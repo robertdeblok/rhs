@@ -9,7 +9,7 @@ const CAPTIONS_VTT =
   'data:text/vtt;charset=utf-8,WEBVTT%0A%0A00%3A00.000%20--%3E%2000%3A05.000%0AU%20kunt%20elk%20jaar%20tussen%20half%20november%20en%2031%20december%20overstappen.';
 
 const meta: Meta = {
-  title: 'Templates/Vraag en antwoord (Fase 4)',
+  title: 'Templates/Vraag en antwoord',
   parameters: { layout: 'fullscreen' },
 };
 

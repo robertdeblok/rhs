@@ -9,7 +9,7 @@ const CAPTIONS_VTT =
   'data:text/vtt;charset=utf-8,WEBVTT%0A%0A00%3A00.000%20--%3E%2000%3A05.000%0APersconferentie%20na%20afloop%20van%20de%20ministerraad.';
 
 const meta: Meta = {
-  title: 'Templates/Agendapagina — Ministerraad (Fase 4)',
+  title: 'Templates/Agendapagina — Ministerraad',
   parameters: { layout: 'fullscreen' },
 };
 

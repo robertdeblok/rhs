@@ -45,7 +45,7 @@ const FASE_1B_STORIES = [
   'inhoud-download-rhs-download--standaard',
   'inhoud-melding-rhs-notification--standaard',
   'inhoud-melding-rhs-notification--alle-typen',
-  'templates-inhoudspagina-minimumloon-fase-1--minimumloon-inhoudspagina',
+  'templates-inhoudspagina-minimumloon--minimumloon-inhoudspagina',
 ];
 
 const FASE_2A_STORIES = [
@@ -69,7 +69,7 @@ const FASE_2B_STORIES = [
   'navigatie-zie-ook-rhs-related--standaard',
   'navigatie-paginering-rhs-pagination--standaard',
   'navigatie-paginering-rhs-pagination--eerste-pagina',
-  'templates-themaoverzicht-werk-fase-2--themaoverzicht-werk',
+  'templates-themaoverzicht-werk--themaoverzicht-werk',
 ];
 
 const FASE_3A_STORIES = [
@@ -82,7 +82,7 @@ const FASE_3A_STORIES = [
   'inhoud-tijdlijn-rhs-timeline--standaard',
   'inhoud-video-rhs-video--standaard',
   'navigatie-sociale-media-rhs-social-links--standaard',
-  'templates-homepage-fase-3--homepage',
+  'templates-homepage--homepage',
 ];
 
 const FASE_3B_STORIES = [
@@ -95,19 +95,19 @@ const FASE_3B_STORIES = [
   'formulieren-aankruisvakken-rhs-checkbox-group--standaard',
   'formulieren-aankruisvakken-rhs-checkbox-group--met-foutmelding',
   'formulieren-feedbackvraag-rhs-feedback--standaard',
-  'templates-contactformulier-fase-3--contactformulier',
+  'templates-contactformulier--contactformulier',
 ];
 
 const FASE_4_STORIES = [
-  'templates-onderwerp-minimumloon-fase-4--onderwerp-minimumloon',
-  'templates-vraag-en-antwoord-fase-4--vraag-en-antwoord',
-  'templates-a-tot-z-en-sitemap-fase-4--onderwerpen-a-tot-z',
-  'templates-zoeken-en-lijsten-fase-4--nieuws-overzicht',
-  'templates-nieuwsbericht-fase-4--nieuwsbericht',
-  'templates-document-fase-4--document-pagina',
-  'templates-organisatie-fase-4--organisatie-algemene-zaken',
-  'templates-foto-overzicht-fase-4--foto-overzicht-bewindspersonen',
-  'templates-agendapagina-ministerraad-fase-4--agenda-ministerraad',
+  'templates-onderwerp-minimumloon--onderwerp-minimumloon',
+  'templates-vraag-en-antwoord--vraag-en-antwoord',
+  'templates-a-tot-z-en-sitemap--onderwerpen-a-tot-z',
+  'templates-zoeken-en-lijsten--nieuws-overzicht',
+  'templates-nieuwsbericht--nieuwsbericht',
+  'templates-document--document-pagina',
+  'templates-organisatie--organisatie-algemene-zaken',
+  'templates-foto-overzicht--foto-overzicht-bewindspersonen',
+  'templates-agendapagina-ministerraad--agenda-ministerraad',
 ];
 
 test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
@@ -213,8 +213,8 @@ test.describe('RHS Stijlgids & Componenten (WCAG 2.2 AA)', () => {
       { slug: 'rhs-notification', storyId: 'inhoud-melding-rhs-notification--alle-typen' },
       { slug: 'rhs-header', storyId: 'navigatie-header-met-logo-rhs-header--met-ministerie' },
       { slug: 'rhs-footer', storyId: 'navigatie-footer-rhs-footer--standaard' },
-      { slug: 'minimumloon-inhoudspagina', storyId: 'templates-inhoudspagina-minimumloon-fase-1--minimumloon-inhoudspagina' },
-      { slug: 'themaoverzicht-werk', storyId: 'templates-themaoverzicht-werk-fase-2--themaoverzicht-werk' },
+      { slug: 'minimumloon-inhoudspagina', storyId: 'templates-inhoudspagina-minimumloon--minimumloon-inhoudspagina' },
+      { slug: 'themaoverzicht-werk', storyId: 'templates-themaoverzicht-werk--themaoverzicht-werk' },
     ];
 
     for (const vp of viewports) {

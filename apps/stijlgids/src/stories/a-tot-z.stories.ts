@@ -3,7 +3,7 @@ import { html } from 'lit';
 import '@rhs/components';
 
 const meta: Meta = {
-  title: 'Templates/A tot Z en sitemap (Fase 4)',
+  title: 'Templates/A tot Z en sitemap',
   parameters: { layout: 'fullscreen' },
 };
 

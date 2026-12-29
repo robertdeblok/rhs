@@ -6,7 +6,7 @@ const NEWS_IMG =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><rect width='800' height='450' fill='%23e5f0f9'/><rect x='60' y='80' width='680' height='290' fill='%23154273' opacity='0.14'/></svg>";
 
 const meta: Meta = {
-  title: 'Templates/Nieuwsbericht (Fase 4)',
+  title: 'Templates/Nieuwsbericht',
   parameters: { layout: 'fullscreen' },
 };
 

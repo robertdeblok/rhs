@@ -28,6 +28,7 @@ describe('@rhs/tokens', () => {
     expect(tokensJson.size['button-height-lg']).toBe('56px');
     expect(tokensJson.radius.card).toBe('8px');
     expect(tokensJson.radius['brand-corner']).toBe('40px');
+    expect(tokensJson.font['family-sans']).toContain("'Fira Sans'");
     expect(tokensJson.font['size-page-title']).toBe('40px');
     expect(tokensJson.font['line-height-page-title']).toBe('45px');
     expect(tokensJson.font['size-h2']).toBe('32px');

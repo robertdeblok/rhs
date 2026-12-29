@@ -3,7 +3,7 @@ import { html } from 'lit';
 import '@rhs/components';
 
 const meta: Meta = {
-  title: 'Templates/Contactformulier (Fase 3)',
+  title: 'Templates/Contactformulier',
   parameters: {
     layout: 'fullscreen',
   },

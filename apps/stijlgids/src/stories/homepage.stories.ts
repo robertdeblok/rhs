@@ -9,7 +9,7 @@ const CARD_SVG =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'><rect width='640' height='400' fill='%23154273'/><rect x='48' y='280' width='240' height='16' fill='%23ffffff' opacity='0.85'/><rect x='48' y='312' width='160' height='12' fill='%23ffb612'/></svg>";
 
 const meta: Meta = {
-  title: 'Templates/Homepage (Fase 3)',
+  title: 'Templates/Homepage',
   parameters: {
     layout: 'fullscreen',
   },

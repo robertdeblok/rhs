@@ -58,7 +58,7 @@ const NEWS_ITEMS: NewsItem[] = [
 const PAGE_SIZE = 2;
 
 const meta: Meta = {
-  title: 'Templates/Zoeken en lijsten (Fase 4)',
+  title: 'Templates/Zoeken en lijsten',
   parameters: { layout: 'fullscreen' },
 };
 
