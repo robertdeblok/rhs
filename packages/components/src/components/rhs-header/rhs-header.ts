@@ -122,6 +122,8 @@ export class RhsHeader extends LitElement {
       line-height: var(--rhs-font-line-height-sm);
       font-weight: var(--rhs-font-weight-semibold);
       color: var(--rhs-color-brand);
+      overflow-wrap: anywhere;
+      hyphens: auto;
     }
 
     .rhs-header__sub-org {
@@ -129,6 +131,8 @@ export class RhsHeader extends LitElement {
       line-height: var(--rhs-font-line-height-sm);
       font-weight: var(--rhs-font-weight-regular);
       color: var(--rhs-color-brand);
+      overflow-wrap: anywhere;
+      hyphens: auto;
     }
 
     .rhs-header__utility {
